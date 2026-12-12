@@ -7,8 +7,8 @@
 <meta name="description" content="A PSAI aumenta a operação da sua empresa com agentes autônomos inteligentes por cargo: comercial, financeiro, agenda, relatórios e backoffice. Uma pessoa aprova antes de agir. Diagnóstico grátis de 15 minutos.">
 <meta property="og:title" content="PSAI | Agentes autônomos inteligentes por cargo">
 <meta property="og:description" content="Sua empresa cresce sem crescer a folha na mesma proporção. Diagnóstico grátis de 15 min.">
-<meta property="og:image" content="robo-psai.png">
-<link rel="icon" href="icone-robo-64.png">
+<meta property="og:image" content="https://psi-solucoes.github.io/landing-page/og-psai.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23071a3d%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-family=%27Arial,sans-serif%27 font-size=%2738%27 font-weight=%27700%27 fill=%27%235fd3ff%27 text-anchor=%27middle%27%3EP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -60,7 +60,7 @@ nav .btn{padding:9px 16px;font-size:15px}
 .msg.you{justify-self:end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
 .msg.bot{background:rgba(255,255,255,.06);color:var(--ice);border:1px solid rgba(255,255,255,.08);border-bottom-left-radius:4px}
 .msg .who{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--cyan);margin-bottom:6px;font-weight:600}
-.msg .who img{width:20px;height:20px}
+.msg .who .dot{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center}
 .steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .steps i{font-style:normal;font-size:12px;color:var(--mist);background:rgba(255,255,255,.06);padding:3px 8px;border-radius:6px}
 .approve{display:flex;gap:8px;margin-top:12px}
@@ -115,8 +115,21 @@ section{padding:100px 0}
 .checks li b{display:block;margin-bottom:2px}
 .checks li span{color:var(--muted);font-size:15.5px}
 .checks li:before{content:"✓";flex:none;width:26px;height:26px;border-radius:8px;background:var(--ice);color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:14px}
-.robo{display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#dbe8ff,transparent 65%);border-radius:24px;padding:20px}
-.robo img{width:100%;max-width:380px;filter:drop-shadow(0 30px 40px rgba(13,42,94,.25))}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 30px 60px -20px rgba(13,42,94,.25)}
+.panel-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.panel-h b{font:600 17px "Space Grotesk",sans-serif;color:var(--ink)}
+.panel-h span{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.panel-h span:before{content:"";width:8px;height:8px;border-radius:50%;background:#2fbf71}
+.row{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.av{flex:none;width:36px;height:36px;border-radius:10px;background:var(--ice);display:grid;place-items:center;font-size:17px}
+.row div{flex:1;min-width:0}
+.row small{display:block;font-size:12px;color:var(--muted)}
+.row strong{font-size:14.5px;font-weight:600;color:var(--ink)}
+.tag{flex:none;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.tag.wait{background:#fff4d6;color:#8a5a00}
+.tag.ok{background:#dcf7e8;color:#146c3d}
+.tag.go{background:var(--blue);color:#fff}
+.panel-f{margin-top:8px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
 
 /* chamada final */
 .final{position:relative;overflow:hidden;text-align:center;padding:110px 0}
@@ -142,7 +155,6 @@ footer a:hover{color:#fff}
 @media (max-width:860px){
   nav .links a:not(.btn){display:none}
   .vs,.split{grid-template-columns:1fr}
-  .robo{order:-1;max-width:320px;margin:0 auto}
   section{padding:72px 0}
   .msg{max-width:92%}
 }
@@ -272,7 +284,14 @@ footer a:hover{color:#fff}
         <li><div><b>Com as ferramentas que você já usa</b><span>WhatsApp, e-mail, planilhas e sistemas do dia a dia.</span></div></li>
       </ul>
     </div>
-    <div class="robo"><img src="robo-psai.png" alt="Robô da PSAI"></div>
+    <div class="panel" aria-label="Exemplo de painel de aprovações">
+      <div class="panel-h"><b>Aprovações de hoje</b><span>agentes trabalhando</span></div>
+      <div class="row"><span class="av">💳</span><div><small>Agente do Financeiro</small><strong>7 lembretes de cobrança prontos</strong></div><span class="tag go">Aprovar</span></div>
+      <div class="row"><span class="av">📈</span><div><small>Agente Comercial</small><strong>2 reuniões marcadas para quinta</strong></div><span class="tag wait">Aguardando você</span></div>
+      <div class="row"><span class="av">🗓️</span><div><small>Agente da Agenda</small><strong>15 clientes confirmados</strong></div><span class="tag ok">Feito ✓</span></div>
+      <div class="row"><span class="av">📊</span><div><small>Agente de Relatórios</small><strong>Resumo da semana enviado</strong></div><span class="tag ok">Feito ✓</span></div>
+      <div class="panel-f">Cada ação fica registrada: quem pediu, quem aprovou e o resultado.</div>
+    </div>
   </div>
 </section>
 
@@ -324,7 +343,7 @@ var words=["comercial","financeiro","atendimento","cobrança","vendas","operaç�
 setInterval(function(){rot.classList.add("out");setTimeout(function(){i=(i+1)%words.length;rot.textContent=words[i];rot.classList.remove("out")},350)},2200);
 
 // Conversas de exemplo
-var bot='<div class="who"><img src="icone-robo-64.png" alt="">',
+var bot='<div class="who"><span class="dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>',
 CH={
  fin:[["you","Quem está com pagamento atrasado esta semana?"],
       ["bot",bot+'Agente do Financeiro</div>Encontrei <b>7 clientes</b> com parcela vencida, total de R$ 4.380. Preparei uma mensagem de lembrete para cada um, no tom da empresa.<div class="steps"><i>Leu a planilha de recebíveis</i><i>Cruzou com o extrato</i><i>Preparou 7 lembretes</i></div><div class="approve"><b>Aprovar envio</b><s>Revisar</s></div>'],
