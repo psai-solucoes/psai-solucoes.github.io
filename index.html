@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23071a3d%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-family=%27Arial,sans-serif%27 font-size=%2738%27 font-weight=%27700%27 fill=%27%235fd3ff%27 text-anchor=%27middle%27%3EP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#071a3d; --navy2:#0d2a5e; --blue:#1f4b99; --cyan:#5fd3ff; --ice:#eaf1ff;
@@ -170,6 +170,44 @@ footer a:hover{color:#fff}
 .wa-float{position:fixed;right:22px;bottom:22px;z-index:50;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .15s}
 .wa-float:hover{transform:scale(1.06)}
 
+
+/* ===== demonstração 3D (tour) ===== */
+#tour{position:relative;background:var(--ice);padding:0}
+#tour .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+#scene{display:block;width:100%;height:100%}
+#vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(234,241,255,0) 62%,rgba(31,75,153,.16) 100%)}
+#tour .tsteps{position:relative;z-index:2;margin-top:-100vh}
+.tsec{min-height:100vh;display:flex;align-items:center;padding:0 6vw}
+.tsec.left{justify-content:flex-start}.tsec.right{justify-content:flex-end}
+.tsec.center{justify-content:center;text-align:center;align-items:flex-end;padding-bottom:9vh}
+.tsec.center.top{align-items:flex-start;padding-top:7vh;padding-bottom:0}
+.tcard{max-width:480px;padding:30px;border-radius:18px;background:rgba(255,255,255,.82);box-shadow:0 20px 50px rgba(7,26,61,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(7,26,61,.08)}
+.tsec.center .tcard{max-width:640px}
+.tcard h2{font-size:clamp(26px,3.2vw,40px);font-weight:600;margin:14px 0 12px;color:var(--navy);text-wrap:balance}
+.tcard h2 span{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;color:var(--blue);letter-spacing:0;font-size:1.08em}
+.tcard p{font-size:clamp(15px,1.35vw,17.5px);color:#3b4b6b}
+.ttag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);border:1px solid rgba(31,75,153,.28);padding:6px 12px;border-radius:999px;background:rgba(95,211,255,.16)}
+.tcard ul{list-style:none;margin-top:18px;display:grid;gap:10px}
+.tcard li{display:flex;gap:10px;align-items:center;color:#22335a;font-size:15px}
+.tcard li:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(126,226,168,.3);flex:none}
+.tcard .btn{margin-top:18px}
+.tmore{display:block;margin-top:14px;font-size:14px;font-weight:600;color:var(--blue)}
+.reveal{opacity:0;filter:blur(8px);transform:translateY(50px) scale(.97);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
+.reveal[data-pos="above"]{transform:translateY(-50px) scale(.97)}
+.reveal.in{opacity:1;filter:none;transform:none}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:grid;gap:12px;opacity:0;pointer-events:none;transition:opacity .3s}
+#dots.on{opacity:1;pointer-events:auto}
+#dots button{width:10px;height:10px;border-radius:50%;border:1px solid rgba(31,75,153,.7);background:rgba(255,255,255,.7);cursor:pointer;transition:.3s}
+#dots button.on{background:var(--blue);box-shadow:0 0 10px rgba(31,75,153,.5);transform:scale(1.25)}
+html:not(.has3d) #tour .stage{background:linear-gradient(180deg,var(--ice),#dfe8fb)}
+@media (max-width:768px){
+  .tsec.left,.tsec.right,.tsec.center{align-items:flex-end;padding-bottom:6vh;justify-content:center}
+  .tsec.center.top{align-items:flex-start;padding-top:5vh}
+  .tcard{padding:20px}.tcard p{font-size:14.5px}.tcard ul{margin-top:12px;gap:7px}.tcard li{font-size:14px}
+  .ttag{font-size:11px;letter-spacing:.06em}#dots{right:10px}
+}
+@media (prefers-reduced-motion:reduce){.reveal{transition:none;filter:none;transform:none}}
+
 @media (max-width:860px){
   nav .links a:not(.btn){display:none}
   .vs,.split{grid-template-columns:1fr}
@@ -186,6 +224,7 @@ footer a:hover{color:#fff}
     <nav>
       <a class="logo" href="#"><svg class="logo-svg" style="height:34px;width:auto;display:block" viewBox="0 0 236 76" role="img" aria-label="PSAI"><defs><linearGradient id="gN" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7fd8ff"/><stop offset=".6" stop-color="#5b8cff"/><stop offset="1" stop-color="#a98bff"/></linearGradient></defs><rect x="0" y="46" width="17" height="21" rx="4" fill="#6b6e76"/><rect x="21" y="32" width="17" height="35" rx="4" fill="#b3b4b8"/><rect x="42" y="18" width="17" height="49" rx="4" fill="url(#gN)"/><circle cx="50.5" cy="7" r="6.5" fill="url(#gN)"/><text x="72" y="66" fill="#fff" font-family="'Space Grotesk',Inter,Arial,sans-serif" font-weight="700" font-size="64" letter-spacing="-2">PSAI</text></svg></a>
       <div class="links">
+        <a href="#tour">Veja funcionando</a>
         <a href="#funcoes">Funções</a>
         <a href="#como">Como funciona</a>
         <a href="#resultados">Resultados</a>
@@ -200,7 +239,7 @@ footer a:hover{color:#fff}
       <p class="sub">Dar um plano de GPT pro time não é usar IA. A PSAI entra na sua operação, vê o que cada pessoa faz e implanta agentes que assumem a parte repetitiva. Você não monta nada, e a empresa cresce sem crescer a folha na mesma proporção.</p>
       <div class="ctas">
         <a class="btn btn-main js-wa" href="#" target="_blank" rel="noopener">Agendar diagnóstico grátis</a>
-        <a class="btn btn-ghost" href="#como">Ver como funciona</a>
+        <a class="btn btn-ghost" href="#tour">Ver funcionando</a>
       </div>
 
       <div class="demo" aria-label="Exemplo de conversa com um agente da PSAI">
@@ -217,6 +256,69 @@ footer a:hover{color:#fff}
     </div>
   </div>
 </header>
+
+<section id="tour" aria-label="Veja a operação funcionando">
+  <div class="stage"><canvas id="scene" aria-hidden="true"></canvas><div id="vignette"></div></div>
+  <div id="dots" role="navigation" aria-label="Etapas da demonstração"></div>
+  <div class="tsteps">
+    <div class="tsec center top" id="t0">
+      <div class="tcard reveal">
+        <span class="ttag">Veja funcionando</span>
+        <h2>A operação inteira, <span>com o seu time no comando.</span></h2>
+        <p>Role a página: cada agente cuida de uma etapa, as pessoas orientam e aprovam, e as entregas seguem pela esteira.</p>
+      </div>
+    </div>
+    <div class="tsec left" id="t1">
+      <div class="tcard reveal">
+        <span class="ttag">Cresça para cima, não para os lados</span>
+        <h2>Mais entrega com <span>o mesmo time</span></h2>
+        <p>A rotina repetida de cada etapa fica com um agente autônomo inteligente. Seu time ganha tempo para o que precisa de gente, e a operação cresce sem a folha crescer junto.</p>
+        <ul><li>Comercial, financeiro, agenda, relatórios e backoffice</li><li>Operação mais rápida, folha enxuta</li><li>Aceleração da operação em 60 dias</li></ul>
+      </div>
+    </div>
+    <div class="tsec right" id="t2">
+      <div class="tcard reveal">
+        <span class="ttag">Seu time no comando</span>
+        <h2>O agente sugere. <span>Gente decide.</span></h2>
+        <p>Cada pessoa orienta os agentes da sua etapa: aprova, ajusta e destrava quando surge uma dúvida. A autonomia sobe em degraus: o agente sugere, a pessoa aprova e, só depois, ele faz sozinho e avisa.</p>
+        <ul><li>Nada sai sem a aprovação de alguém do time</li><li>Dúvida do agente vira pergunta, não erro</li><li>Quem decide continua sendo gente</li></ul>
+      </div>
+    </div>
+    <div class="tsec left" id="t3">
+      <div class="tcard reveal">
+        <span class="ttag">Dentro da sua operação</span>
+        <h2>Ligado aos sistemas <span>que você já usa</span></h2>
+        <p>Os agentes buscam a informação onde ela já está: tarefas, mensagens, planilhas, arquivos, redes sociais e CRM. Você não troca de sistema e não monta nada. A gente conecta tudo.</p>
+        <ul><li>Sem trocar de sistema</li><li>Cada agente recebe só o dado que a etapa pede</li><li>Feito para você, do mapeamento ao acompanhamento</li></ul>
+      </div>
+    </div>
+    <div class="tsec right" id="t4">
+      <div class="tcard reveal">
+        <span class="ttag">Trabalho em cadeia</span>
+        <h2>Um agente <span>passa a tarefa</span> para o outro</h2>
+        <p>Quando uma etapa depende da outra, o agente pede ao colega certo e a tarefa segue pela operação. Menos pedido perdido, tarefa parada e follow-up que ninguém faz.</p>
+        <ul><li>Uma etapa aciona a próxima</li><li>O trabalho de vários agentes vira uma entrega só</li><li>O time acompanha tudo de perto</li></ul>
+      </div>
+    </div>
+    <div class="tsec left" id="t5">
+      <div class="tcard reveal">
+        <span class="ttag">Entregas aprovadas</span>
+        <h2>Tudo chega pronto, <span>aprovado e registrado</span></h2>
+        <p>Cada entrega passa pela aprovação de uma pessoa e fica registrada: quem pediu, quem aprovou e o resultado.</p>
+        <ul><li>Você sabe o que cada agente fez e quando</li><li>Caso real: mais de 8 mil tarefas em 16 dias</li><li>99% das tarefas concluídas</li></ul>
+      </div>
+    </div>
+    <div class="tsec center" id="t6">
+      <div class="tcard reveal">
+        <span class="ttag">Diagnóstico de Operação</span>
+        <h2>Descubra quais etapas <span>ganham um agente primeiro</span></h2>
+        <p>Em 15 minutos, grátis, a gente mostra por onde começar na sua operação.</p>
+        <a class="btn btn-dark" href="https://wa.me/554788233753?text=Ol%C3%A1!%20Vi%20o%20site%20da%20PSAI%20e%20quero%20agendar%20o%20diagn%C3%B3stico%20gr%C3%A1tis%20de%2015%20minutos." target="_blank" rel="noopener">Agendar meu diagnóstico</a>
+        <a class="tmore" href="#promessa">Continuar lendo ↓</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="promessa">
   <div class="wrap">
@@ -397,6 +499,972 @@ function show(k){
 }
 document.querySelectorAll(".tab").forEach(function(t){t.onclick=function(){document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});t.classList.add("on");show(t.dataset.k)}});
 show("fin");
+</script>
+<script>
+// Demonstração 3D: textos que entram e saem, e pontos de navegação
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io = new IntersectionObserver(function(es){es.forEach(function(e){
+    if (e.isIntersecting) e.target.classList.add('in');
+    else { e.target.classList.remove('in'); e.target.dataset.pos = e.boundingClientRect.top < 0 ? 'above' : 'below'; }
+  })}, {threshold:.3});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  var tour=document.getElementById('tour'), dots=document.getElementById('dots'), secs=[].slice.call(document.querySelectorAll('.tsec'));
+  secs.forEach(function(s,i){var b=document.createElement('button');b.setAttribute('aria-label','Ir para a etapa '+(i+1));b.onclick=function(){s.scrollIntoView({behavior:reduce?'auto':'smooth'})};dots.appendChild(b)});
+  function mark(){var r=tour.getBoundingClientRect(),p=-r.top/innerHeight,i=Math.round(p);
+    dots.classList.toggle('on', r.top<innerHeight*.5 && r.bottom>innerHeight*.5);
+    [].forEach.call(dots.children,function(b,j){b.classList.toggle('on',j===i)});}
+  addEventListener('scroll',mark,{passive:true}); mark();
+})();
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+
+<script type="module">
+document.documentElement.classList.add('has3d');
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+/* =========================================================
+   CONFIGURAÇÃO
+   ========================================================= */
+const CONFIG = {
+  colors: [0x5fd3ff, 0x8b7cf6, 0x7ee2a8, 0xfbbf24, 0xf472b6], // cor de cada agente (em ciclo)
+  firstAgentX: -12, agentCount: 12, spacing: 3.0,              // posição dos agentes ao longo da esteira
+  beltSpeed: 1.1,                                              // velocidade da esteira (não é afetada pelo ritmo)
+  pace: 0.5,                                                   // ritmo de TODO o resto (1 = normal, 0.5 = metade da velocidade)
+  workMin: 5.0, workMax: 9.0,                                  // tempo para produzir uma peça (s, antes do ritmo)
+  delegateChance: 0.3,                                         // chance de um agente passar o bloco para um colega continuar
+  combineChance: 0.65,                                         // chance de empilhar o bloco no item de outro que vem passando
+  maxStack: 4,                                                 // máximo de blocos empilhados num item
+  stuckChance: 0.28,                                           // chance de um agente travar com uma dúvida
+  bloom: true,
+  background: 0xeaf1ff
+};
+
+/* Integrações mostradas no conglomerado: ícones genéricos (sem marcas),
+   um para cada tipo de sistema que a operação já usa. */
+const INTEGRATIONS = [
+  { glyph: 'task', hex: '1f4b99' }, { glyph: 'sheet', hex: '16a34a' }, { glyph: 'mail', hex: 'e11d48' },
+  { glyph: 'calendar', hex: '2563eb' }, { glyph: 'chat', hex: '16a34a' }, { glyph: 'crm', hex: 'f97316' },
+  { glyph: 'file', hex: '0ea5e9' }, { glyph: 'chart', hex: '7c3aed' }, { glyph: 'pay', hex: '4f46e5' },
+  { glyph: 'social', hex: 'db2777' }, { glyph: 'folder', hex: 'f59e0b' }, { glyph: 'bell', hex: '0f766e' },
+  { glyph: 'task', hex: '7c3aed' }, { glyph: 'sheet', hex: '0f766e' }, { glyph: 'mail', hex: '2563eb' },
+  { glyph: 'calendar', hex: 'e11d48' }, { glyph: 'chat', hex: '0ea5e9' }, { glyph: 'crm', hex: '1f4b99' },
+  { glyph: 'file', hex: 'f97316' }, { glyph: 'chart', hex: '16a34a' }, { glyph: 'pay', hex: '0f766e' },
+  { glyph: 'social', hex: '7c3aed' }, { glyph: 'folder', hex: '1f4b99' }, { glyph: 'bell', hex: 'e11d48' }
+];
+
+/* ---------- utilidades ---------- */
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+const smoother = t => t*t*t*(t*(t*6 - 15) + 10);
+const clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp;
+const glow = (hex, k = 3) => new THREE.Color(hex).multiplyScalar(k);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const bez = (out, u, S, C, E) => { const m = 1 - u; return out.set(m*m*S.x + 2*m*u*C.x + u*u*E.x, m*m*S.y + 2*m*u*C.y + u*u*E.y, m*m*S.z + 2*m*u*C.z + u*u*E.z); };
+const rr = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+const FONT = 'Inter, system-ui, -apple-system, "Segoe UI", sans-serif';
+function canvasTex(c) { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = false; t.minFilter = t.magFilter = THREE.LinearFilter; return t; }
+const spriteMat = map => new THREE.SpriteMaterial({ map, transparent: true, depthWrite: false, toneMapped: false, fog: false });
+
+/* ---------- renderer / cena / câmera ---------- */
+const canvas = document.getElementById('scene');
+const tourEl = document.getElementById('tour');
+const tourProgress = () => -tourEl.getBoundingClientRect().top / innerHeight;
+const tourVisible = () => { const r = tourEl.getBoundingClientRect(); return r.bottom > -50 && r.top < innerHeight + 50; };
+const isMobile = matchMedia('(max-width: 768px)').matches;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, isMobile ? 1.25 : 1.75));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+renderer.shadowMap.enabled = !isMobile;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(CONFIG.background);
+scene.fog = new THREE.Fog(CONFIG.background, 14, 38);
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 300);
+
+/* ---------- luzes ---------- */
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb4c3e0, 1.15));
+const sun = new THREE.DirectionalLight(0xffffff, 1.9);
+sun.position.set(10, 14, 9);
+sun.target.position.set(8, 0, 0);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 14, bottom: -14, near: 1, far: 50 });
+sun.shadow.bias = -0.0005;
+scene.add(sun, sun.target);
+const rim = new THREE.DirectionalLight(0xc7d6ff, 0.6);
+rim.position.set(-8, 6, -10);
+scene.add(rim);
+
+/* ---------- chão ---------- */
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 120),
+  new THREE.MeshStandardMaterial({ color: 0xe4ecfb, roughness: 1 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
+scene.add(floor);
+const grid = new THREE.GridHelper(200, 200, 0xa9badb, 0xc6d3ec);
+grid.material.transparent = true; grid.material.opacity = .55; grid.position.y = .002;
+scene.add(grid);
+
+/* ---------- esteira (termina na central de entregas) ---------- */
+const BELT_START = -50, BELT_END = 29.4, BELT_W = 1.6, BELT_Y = 0.62, TILE = 0.5;
+const BELT_LEN = BELT_END - BELT_START, BELT_CX = (BELT_START + BELT_END) / 2;
+const HUB_X = 31.2;
+
+const beltCanvas = document.createElement('canvas');
+beltCanvas.width = 128; beltCanvas.height = 32;
+{ const c = beltCanvas.getContext('2d');
+  c.fillStyle = '#566a8f'; c.fillRect(0, 0, 128, 32);
+  c.fillStyle = '#425478'; c.fillRect(0, 0, 18, 32);
+  c.fillStyle = '#7889ab'; c.fillRect(18, 0, 3, 32); }
+const beltTex = new THREE.CanvasTexture(beltCanvas);
+beltTex.wrapS = THREE.RepeatWrapping; beltTex.repeat.set(BELT_LEN / TILE, 1);
+beltTex.colorSpace = THREE.SRGBColorSpace;
+
+const darkMetal = new THREE.MeshStandardMaterial({ color: 0x24365f, roughness: .55, metalness: .35 });
+{
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(BELT_LEN, .3, BELT_W + .3), darkMetal);
+  frame.position.set(BELT_CX, .45, 0); frame.castShadow = frame.receiveShadow = true;
+  const belt = new THREE.Mesh(new THREE.BoxGeometry(BELT_LEN, .04, BELT_W),
+    new THREE.MeshStandardMaterial({ map: beltTex, roughness: .85, metalness: .1 }));
+  belt.position.set(BELT_CX, BELT_Y - .02, 0); belt.receiveShadow = true;
+  scene.add(frame, belt);
+  [[-1, 0x5fd3ff], [1, 0x1f4b99]].forEach(([side, col]) => {
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(BELT_LEN, .12, .08), darkMetal);
+    rail.position.set(BELT_CX, BELT_Y + .04, side * (BELT_W / 2 + .08));
+    const strip = new THREE.Mesh(new THREE.BoxGeometry(BELT_LEN, .022, .03), new THREE.MeshBasicMaterial({ color: glow(col, 2.2) }));
+    strip.position.set(BELT_CX, BELT_Y + .11, side * (BELT_W / 2 + .08));
+    scene.add(rail, strip);
+  });
+  const n = Math.floor(BELT_LEN / 2.5);
+  const legs = new THREE.InstancedMesh(new THREE.BoxGeometry(.12, .32, .12), darkMetal, n * 2);
+  const m = new THREE.Matrix4(); let i = 0;
+  for (let k = 0; k < n; k++) for (const z of [-.75, .75]) { m.makeTranslation(BELT_START + 1.25 + k * 2.5, .16, z); legs.setMatrixAt(i++, m); }
+  legs.castShadow = true; scene.add(legs);
+}
+
+/* ---------- central de entregas (fim da esteira) ---------- */
+const hub = { pulse: 0, dirty: true };
+{
+  const plat = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.6, .3, 48), darkMetal);
+  plat.position.set(HUB_X, .15, 0); plat.receiveShadow = true;
+  const platRing = new THREE.Mesh(new THREE.TorusGeometry(2.45, .03, 8, 96), new THREE.MeshBasicMaterial({ color: glow(0x5fd3ff, 2.2) }));
+  platRing.rotation.x = Math.PI / 2; platRing.position.set(HUB_X, .31, 0);
+  hub.ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.1, .07, 16, 80), new THREE.MeshBasicMaterial({ color: glow(0x5fd3ff, 2.6) }));
+  hub.ring1.rotation.y = Math.PI / 2; hub.ring1.position.set(BELT_END + .1, 1.25, 0);
+  hub.ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.3, .025, 8, 80), new THREE.MeshBasicMaterial({ color: glow(0x1f4b99, 3) }));
+  hub.ring2.rotation.y = Math.PI / 2; hub.ring2.position.copy(hub.ring1.position);
+  hub.coreMat = new THREE.MeshBasicMaterial({ color: glow(0x5fd3ff, 1.4) });
+  hub.core = new THREE.Mesh(new THREE.IcosahedronGeometry(.45, 1), hub.coreMat);
+  hub.core.position.set(HUB_X + .6, 1.9, 0);
+  hub.cage = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(.95, 0)),
+    new THREE.LineBasicMaterial({ color: glow(0x1f4b99, 2.5) }));
+  hub.cage.position.copy(hub.core.position);
+  const pillar = new THREE.Mesh(new THREE.CylinderGeometry(.12, .18, 1.2, 16), darkMetal);
+  pillar.position.set(HUB_X + .6, .9, 0);
+  scene.add(plat, platRing, hub.ring1, hub.ring2, hub.core, hub.cage, pillar);
+
+  // painel ilustrativo (sem valores)
+  hub.canvas = document.createElement('canvas'); hub.canvas.width = 512; hub.canvas.height = 256;
+  hub.tex = canvasTex(hub.canvas);
+  hub.bars = Array.from({ length: 14 }, () => rand(.25, 1));
+  const panel = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.6),
+    new THREE.MeshBasicMaterial({ map: hub.tex, transparent: true, toneMapped: false, fog: false, depthWrite: false, side: THREE.DoubleSide }));
+  panel.position.set(HUB_X + .4, 4.1, -.6); panel.rotation.y = -.45;
+  panel.renderOrder = 10; scene.add(panel);
+}
+function drawHubPanel() {
+  const c = hub.canvas.getContext('2d');
+  c.clearRect(0, 0, 512, 256);
+  c.fillStyle = 'rgba(255,255,255,.94)'; c.strokeStyle = '#1f4b99'; c.lineWidth = 3;
+  rr(c, 6, 6, 500, 244, 22); c.fill(); c.stroke();
+  c.fillStyle = '#1f4b99'; c.font = `600 24px ${FONT}`; c.fillText('ENTREGAS APROVADAS', 32, 54);
+  c.fillStyle = '#7ee2a8'; c.beginPath(); c.arc(458, 46, 18, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = '#071a3d'; c.lineWidth = 5; c.lineCap = c.lineJoin = 'round';
+  c.beginPath(); c.moveTo(449, 47); c.lineTo(456, 54); c.lineTo(468, 39); c.stroke();
+  hub.bars.forEach((h, i) => {
+    c.fillStyle = i === hub.bars.length - 1 ? '#5fd3ff' : 'rgba(31,75,153,.55)';
+    rr(c, 32 + i * 32, 222 - h * 120, 20, h * 120, 5); c.fill();
+  });
+  hub.tex.needsUpdate = true; hub.dirty = false;
+}
+
+/* ---------- trilhas de dados no chão (aparecem na visão aérea) ---------- */
+const trailMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false,
+  uniforms: { uTime: { value: 0 }, uC: { value: new THREE.Color(0x1f4b99) } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `varying vec2 vUv; uniform float uTime; uniform vec3 uC;
+    void main(){ float d = step(.55, fract(vUv.x*14. - uTime*1.4));
+      float fade = smoothstep(0.,.08,vUv.x) * (1.-smoothstep(.6,1.,vUv.x));
+      gl_FragColor = vec4(uC, d*fade*.5); }`
+});
+[[-2.4, 22], [-1.6, 26], [-.9, 30], [-.3, 20], [.35, 24], [1.0, 18]].forEach(([ang, len]) => {
+  const t = new THREE.Mesh(new THREE.PlaneGeometry(len, .07), trailMat);
+  t.geometry.translate(len / 2, 0, 0);
+  t.rotation.set(-Math.PI / 2, 0, ang + Math.PI / 2);
+  t.position.set(HUB_X, .01, 0);
+  scene.add(t);
+});
+
+/* ---------- peças (o que os agentes produzem) ----------
+   Todo bloco é sólido e tem a cor de quem o fez. Um item pode juntar
+   blocos de vários agentes, empilhados. */
+const PIECE_SHAPES = [
+  { geo: new RoundedBoxGeometry(.42, .42, .42, 3, .06), edges: new THREE.EdgesGeometry(new THREE.BoxGeometry(.43, .43, .43)), hy: .21, square: true },
+  { geo: new THREE.CylinderGeometry(.22, .22, .16, 28), edges: new THREE.EdgesGeometry(new THREE.CylinderGeometry(.225, .225, .165, 28), 20), hy: .08 },
+  { geo: new THREE.OctahedronGeometry(.28), edges: new THREE.EdgesGeometry(new THREE.OctahedronGeometry(.285)), hy: .28, spin: true }
+];
+const pieceMats = new Map();
+function pieceMaterials(hex) {
+  if (!pieceMats.has(hex)) pieceMats.set(hex, {
+    body: new THREE.MeshStandardMaterial({ color: new THREE.Color(hex), emissive: new THREE.Color(hex), emissiveIntensity: .18, roughness: .45, metalness: .1 }),
+    line: new THREE.LineBasicMaterial({ color: new THREE.Color(hex).multiplyScalar(.5) })
+  });
+  return pieceMats.get(hex);
+}
+const pool = [];
+function makePiece(hex, flatTop = false) {
+  const shape = flatTop ? PIECE_SHAPES[Math.floor(Math.random() * 2)] : pick(PIECE_SHAPES), mats = pieceMaterials(hex);
+  let p = pool.pop();
+  if (!p) {
+    p = new THREE.Group();
+    p.mesh = new THREE.Mesh(shape.geo, mats.body); p.mesh.castShadow = true;
+    p.lines = new THREE.LineSegments(shape.edges, mats.line);
+    p.add(p.mesh, p.lines);
+  }
+  p.mesh.geometry = shape.geo; p.mesh.material = mats.body;
+  p.lines.geometry = shape.edges; p.lines.material = mats.line;
+  Object.assign(p, { shape, hex, to: null, done: false, extra: [], stack: 1, stackTop: shape.hy, topSpin: !!shape.spin, reserved: false, bump: 0 });
+  p.rotation.set(0, 0, 0); p.position.set(0, 0, 0); p.scale.setScalar(.01);
+  scene.add(p);
+  return p;
+}
+// empilha o bloco q em cima do item base
+function stackOn(base, q) {
+  base.add(q); base.extra.push(q);
+  q.position.set(0, base.stackTop + q.shape.hy, 0); q.rotation.set(0, 0, 0); q.scale.setScalar(1);
+  base.stackTop += q.shape.hy * 2; base.stack++; base.topSpin = !!q.shape.spin; base.bump = 1;
+}
+function freeItem(p) {
+  for (const e of p.extra) { p.remove(e); e.extra.length = 0; pool.push(e); }
+  p.extra.length = 0; scene.remove(p); pool.push(p);
+}
+const onBelt = [], diverts = [];
+
+/* ---------- flash (trabalho concluído / agente destravado) ---------- */
+const flashes = [];
+const flashGeo = new THREE.TorusGeometry(.32, .025, 8, 48);
+function spawnFlash(pos, hex = 0x5fd3ff) {
+  let f = flashes.find(f => !f.visible);
+  if (!f) {
+    f = new THREE.Mesh(flashGeo, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false }));
+    f.rotation.x = Math.PI / 2; scene.add(f); flashes.push(f);
+  }
+  f.material.color.copy(glow(hex, 1.6));
+  f.visible = true; f.t = 0; f.position.copy(pos);
+}
+
+/* ---------- materiais e geometrias dos agentes ---------- */
+const visorMat = new THREE.MeshStandardMaterial({ color: 0x05080f, roughness: .2, metalness: .6 });
+const glowMats = new Map(), paintMats = new Map();
+const paintMat = hex => { if (!paintMats.has(hex)) paintMats.set(hex, new THREE.MeshStandardMaterial({ color: new THREE.Color(hex), roughness: .38, metalness: .12 })); return paintMats.get(hex); };
+const whiteGlow = new THREE.MeshBasicMaterial({ color: glow(0xffffff, 1.3) });
+const glowMat = hex => { if (!glowMats.has(hex)) glowMats.set(hex, new THREE.MeshBasicMaterial({ color: glow(hex, 3) })); return glowMats.get(hex); };
+const G = {
+  base: new THREE.CylinderGeometry(.42, .5, .18, 32), baseRing: new THREE.TorusGeometry(.46, .022, 8, 48),
+  hip: new THREE.CylinderGeometry(.12, .14, .3, 16), body: new RoundedBoxGeometry(.86, .78, .6, 4, .12),
+  chest: new THREE.PlaneGeometry(.34, .06), neck: new THREE.CylinderGeometry(.09, .09, .14, 16),
+  head: new RoundedBoxGeometry(.72, .5, .56, 4, .14), visor: new RoundedBoxGeometry(.58, .22, .06, 2, .03),
+  eye: new THREE.PlaneGeometry(.12, .06), antenna: new THREE.CylinderGeometry(.015, .015, .22, 8),
+  tip: new THREE.SphereGeometry(.05, 16, 12), shoulder: new THREE.SphereGeometry(.11, 16, 12),
+  upper: new THREE.CapsuleGeometry(.075, .38, 4, 10), fore: new THREE.CapsuleGeometry(.065, .32, 4, 10),
+  hand: new THREE.SphereGeometry(.085, 16, 12), ring: new THREE.PlaneGeometry(.7, .7),
+  tray: new RoundedBoxGeometry(.6, .05, .5, 2, .02), trayArm: new THREE.BoxGeometry(.1, .5, .1), trayRing: new THREE.TorusGeometry(.2, .014, 8, 36)
+};
+function makeRingMaterial(hex) {
+  return new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    uniforms: { uP: { value: 0 }, uC: { value: glow(hex, 1.15) }, uPulse: { value: 0 } },
+    vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader: `varying vec2 vUv; uniform float uP; uniform vec3 uC; uniform float uPulse;
+      void main(){ vec2 p=vUv-.5; float r=length(p);
+        float ring=smoothstep(.30,.315,r)*(1.-smoothstep(.385,.40,r));
+        float a=fract(atan(p.x,p.y)/6.2831853+1.); float fill=step(a,uP);
+        float dot=(1.-smoothstep(.07,.09,r))*uPulse;
+        gl_FragColor=vec4(mix(vec3(.42,.5,.65),uC,max(fill,uPulse)), ring*(.3+.7*fill)+dot); }`
+  });
+}
+const add = (parent, geo, mat, x = 0, y = 0, z = 0) => {
+  const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z);
+  if (mat.isMeshStandardMaterial) m.castShadow = true;
+  parent.add(m); return m;
+};
+
+/* ---------- "?" do agente travado e balões de fala das pessoas ---------- */
+function makeMarkTexture(ch, bg, fg) {
+  const c = document.createElement('canvas'); c.width = c.height = 160;
+  const x = c.getContext('2d');
+  x.shadowColor = 'rgba(7,26,61,.3)'; x.shadowBlur = 10; x.shadowOffsetY = 4;
+  x.fillStyle = bg; x.beginPath(); x.arc(80, 76, 62, 0, Math.PI * 2); x.fill();
+  x.shadowColor = 'transparent';
+  x.fillStyle = fg; x.font = `700 96px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(ch, 80, 82);
+  const t = canvasTex(c); t.userData = { w: .56, h: .56 }; return t;
+}
+function makeBubbleTexture(text) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 208;
+  const x = c.getContext('2d');
+  x.font = `700 66px ${FONT}`;
+  const tw = Math.min(452, x.measureText(text).width), w = tw + 72, x0 = (512 - w) / 2;
+  x.shadowColor = 'rgba(7,26,61,.28)'; x.shadowBlur = 12; x.shadowOffsetY = 5;
+  x.fillStyle = '#ffffff'; rr(x, x0, 12, w, 132, 40); x.fill();
+  x.beginPath(); x.moveTo(236, 140); x.lineTo(256, 180); x.lineTo(280, 140); x.closePath(); x.fill();
+  x.shadowColor = 'transparent';
+  x.fillStyle = '#071a3d'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 256, 80, 452);
+  const t = canvasTex(c); t.userData = { w: 1.75, h: 1.75 * 208 / 512 }; return t;
+}
+const MARK_Q = makeMarkTexture('?', '#fbbf24', '#071a3d');
+const MARK_X = makeMarkTexture('!', '#071a3d', '#ffffff');
+const PHRASES = ['Pode seguir', 'Ajusta aqui', 'Prioriza este', 'Confere o prazo', 'Revisa de novo', 'É por aí'];
+const BUBBLES = Object.fromEntries([...PHRASES, 'Aprovado!', 'Boa!', 'Faz assim'].map(t => [t, makeBubbleTexture(t)]));
+
+/* ---------- agentes ---------- */
+const AGENT_Z = -1.55;
+const REST = { s: -.5, e: -1.0 }, REACH = { s: -1.25, e: -.15 };
+const PLACE_T = 1.0, GRAB_END = .55, GRAB_T = 1.2;
+const agents = [];
+
+function createAgent(x, hex) {
+  const g = new THREE.Group(); g.position.set(x, 0, AGENT_Z);
+  const gm = glowMat(hex), paint = paintMat(hex);
+  add(g, G.base, darkMetal, 0, .09, 0);
+  add(g, G.baseRing, gm, 0, .19, 0).rotation.x = Math.PI / 2;
+  const upper = new THREE.Group(); g.add(upper);
+  add(upper, G.hip, darkMetal, 0, .36, 0); add(upper, G.body, paint, 0, .82, 0);
+  add(upper, G.chest, whiteGlow, 0, .9, .305); add(upper, G.neck, darkMetal, 0, 1.26, 0);
+  const head = new THREE.Group(); head.position.y = 1.52; upper.add(head);
+  add(head, G.head, paint); add(head, G.visor, visorMat, 0, 0, .27);
+  const eyes = [-.13, .13].map(ex => add(head, G.eye, gm, ex, 0, .305));
+  add(head, G.antenna, darkMetal, 0, .36, 0);
+  const tip = add(head, G.tip, gm, 0, .49, 0);
+  const arms = [-1, 1].map(s => {
+    const sh = new THREE.Group(); sh.position.set(s * .53, 1.08, .02); upper.add(sh);
+    add(sh, G.shoulder, darkMetal); add(sh, G.upper, paint, 0, -.26, 0);
+    const el = new THREE.Group(); el.position.y = -.5; sh.add(el);
+    add(el, G.fore, paint, 0, -.2, 0);
+    return { sh, el, hand: add(el, G.hand, darkMetal, 0, -.42, 0) };
+  });
+  const ringMat = makeRingMaterial(hex);
+  const holo = new THREE.Mesh(G.ring, ringMat); holo.position.y = 2.3; g.add(holo);
+  const qmark = new THREE.Sprite(spriteMat(MARK_Q)); qmark.position.set(0, 2.42, 0); qmark.visible = false; qmark.renderOrder = 12; g.add(qmark);
+  // bandeja de entrada: onde chegam os pedidos feitos por outros agentes
+  const tray = V(x - .82, BELT_Y + .1, -1.22);
+  const trayMesh = new THREE.Mesh(G.tray, darkMetal); trayMesh.position.set(tray.x, tray.y - .03, tray.z); trayMesh.castShadow = true;
+  const trayArm = new THREE.Mesh(G.trayArm, darkMetal); trayArm.position.set(tray.x, tray.y - .3, tray.z);
+  const trayRing = new THREE.Mesh(G.trayRing, new THREE.MeshBasicMaterial({ color: new THREE.Color(hex) })); trayRing.rotation.x = Math.PI / 2; trayRing.position.set(tray.x, tray.y, tray.z);
+  scene.add(g, trayMesh, trayArm, trayRing);
+  const a = { g, upper, head, eyes, tip, arms, holo, ringMat, qmark, hex, x, tray,
+    index: agents.length, state: 'work', timer: 0, duration: 4, progress: 0, piece: null, waitT: 0,
+    inbox: null, incoming: false, lane: 0, rework: false, top: null, target: null, combine: false, stuckAt: -1, stuckT: 0, qT: 0, srcT: rand(0, 2), recv: 0, listen: 0, twist: 0,
+    phase: Math.random() * 10, blinkAt: rand(1, 4), blend: 0, lookY: 0, tilt: 0, human: null, side: 0,
+    tipPos: V(x, 2.02, AGENT_Z) };
+  agents.push(a);
+  return a;
+}
+for (let i = 0; i < CONFIG.agentCount; i++) createAgent(CONFIG.firstAgentX + i * CONFIG.spacing, CONFIG.colors[i % CONFIG.colors.length]);
+const SCENE_CX = CONFIG.firstAgentX + (CONFIG.agentCount - 1) * CONFIG.spacing / 2;   // centro da fileira de agentes
+
+/* =========================================================
+   CONGLOMERADO DE INTEGRAÇÕES: uma única grande fonte de dados,
+   acima da operação. Cada agente recebe dela o que a tarefa pede,
+   e o pacote viaja com o ícone do sistema de origem.
+   ========================================================= */
+const CL = V(SCENE_CX, 4.2, -3.4);
+function drawGlyph(c, kind, cx, cy, col) {
+  c.save(); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 7; c.lineCap = c.lineJoin = 'round';
+  const L = (x1, y1, x2, y2) => { c.beginPath(); c.moveTo(cx + x1, cy + y1); c.lineTo(cx + x2, cy + y2); c.stroke(); };
+  if (kind === 'chat') { rr(c, cx - 30, cy - 26, 60, 42, 12); c.stroke(); c.beginPath(); c.moveTo(cx - 12, cy + 16); c.lineTo(cx - 20, cy + 32); c.lineTo(cx + 2, cy + 16); c.stroke(); }
+  else if (kind === 'mail') { rr(c, cx - 32, cy - 22, 64, 44, 8); c.stroke(); c.beginPath(); c.moveTo(cx - 28, cy - 16); c.lineTo(cx, cy + 4); c.lineTo(cx + 28, cy - 16); c.stroke(); }
+  else if (kind === 'sheet') { rr(c, cx - 28, cy - 30, 56, 60, 8); c.stroke(); L(-28, -10, 28, -10); L(-28, 10, 28, 10); L(-6, -30, -6, 30); }
+  else if (kind === 'calendar') { rr(c, cx - 30, cy - 24, 60, 54, 8); c.stroke(); L(-30, -8, 30, -8); L(-14, -34, -14, -18); L(14, -34, 14, -18); c.fillRect(cx - 14, cy + 4, 10, 10); }
+  else if (kind === 'task') { rr(c, cx - 28, cy - 28, 56, 56, 10); c.stroke(); c.beginPath(); c.moveTo(cx - 14, cy + 1); c.lineTo(cx - 3, cy + 12); c.lineTo(cx + 16, cy - 10); c.stroke(); }
+  else if (kind === 'file') { c.beginPath(); c.moveTo(cx - 24, cy - 32); c.lineTo(cx + 8, cy - 32); c.lineTo(cx + 24, cy - 16); c.lineTo(cx + 24, cy + 32); c.lineTo(cx - 24, cy + 32); c.closePath(); c.stroke(); L(-12, 0, 12, 0); L(-12, 14, 12, 14); }
+  else if (kind === 'folder') { c.beginPath(); c.moveTo(cx - 32, cy - 22); c.lineTo(cx - 10, cy - 22); c.lineTo(cx - 4, cy - 14); c.lineTo(cx + 32, cy - 14); c.lineTo(cx + 32, cy + 24); c.lineTo(cx - 32, cy + 24); c.closePath(); c.stroke(); }
+  else if (kind === 'chart') { L(-30, 30, 30, 30); c.fillRect(cx - 24, cy + 2, 12, 24); c.fillRect(cx - 6, cy - 14, 12, 40); c.fillRect(cx + 12, cy - 28, 12, 54); }
+  else if (kind === 'pay') { rr(c, cx - 34, cy - 22, 68, 46, 8); c.stroke(); c.fillRect(cx - 34, cy - 10, 68, 9); L(-22, 12, -6, 12); }
+  else if (kind === 'social') { c.beginPath(); c.moveTo(cx, cy + 28); c.bezierCurveTo(cx - 40, cy, cx - 34, cy - 30, cx, cy - 14); c.bezierCurveTo(cx + 34, cy - 30, cx + 40, cy, cx, cy + 28); c.stroke(); }
+  else if (kind === 'bell') { c.beginPath(); c.moveTo(cx - 24, cy + 16); c.quadraticCurveTo(cx - 20, cy - 30, cx, cy - 30); c.quadraticCurveTo(cx + 20, cy - 30, cx + 24, cy + 16); c.closePath(); c.stroke(); c.beginPath(); c.arc(cx, cy + 24, 6, 0, Math.PI * 2); c.fill(); }
+  else { c.beginPath(); c.arc(cx, cy - 12, 12, 0, Math.PI * 2); c.stroke(); c.beginPath(); c.arc(cx, cy + 38, 30, Math.PI * 1.15, Math.PI * 1.85); c.stroke(); }  // crm (pessoa)
+  c.restore();
+}
+function drawTile(c, item) {
+  const x = c.getContext('2d'); x.clearRect(0, 0, 192, 192);
+  x.shadowColor = 'rgba(7,26,61,.3)'; x.shadowBlur = 12; x.shadowOffsetY = 5;
+  x.fillStyle = '#ffffff'; x.beginPath(); x.arc(96, 92, 78, 0, Math.PI * 2); x.fill();
+  x.shadowColor = 'transparent';
+  x.lineWidth = 3; x.strokeStyle = 'rgba(7,26,61,.14)';
+  x.beginPath(); x.arc(96, 92, 77, 0, Math.PI * 2); x.stroke();
+  drawGlyph(x, item.glyph, 96, 92, '#' + item.hex);
+}
+const icons = [];
+{
+  // fundo suave que une os ícones num só bloco
+  const c = document.createElement('canvas'); c.width = 512; c.height = 256;
+  const x = c.getContext('2d'), gr = x.createRadialGradient(256, 128, 10, 256, 128, 256);
+  gr.addColorStop(0, 'rgba(95,211,255,.5)'); gr.addColorStop(.55, 'rgba(95,211,255,.2)'); gr.addColorStop(1, 'rgba(95,211,255,0)');
+  x.setTransform(1, 0, 0, .5, 0, 64); x.fillStyle = gr; x.fillRect(0, -128, 512, 512);
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(16.5, 5.8), new THREE.MeshBasicMaterial({ map: canvasTex(c), transparent: true, depthWrite: false, fog: false, toneMapped: false }));
+  halo.position.set(CL.x, CL.y, CL.z - .5); halo.renderOrder = 8; scene.add(halo);
+
+  const rows = [7, 10, 7], dx = 1.24, dy = 1.02;
+  const order = INTEGRATIONS.map((it, i) => ({ it, k: (i * 7) % INTEGRATIONS.length })).sort((a, b) => a.k - b.k).map(o => o.it);  // mistura os ícones
+  let n = 0;
+  rows.forEach((count, r) => {
+    for (let k = 0; k < count && n < order.length; k++, n++) {
+      const item = order[n], cv = document.createElement('canvas'); cv.width = cv.height = 192;
+      drawTile(cv, item);
+      const tex = canvasTex(cv), mat = spriteMat(tex);
+      const sp = new THREE.Sprite(mat); sp.renderOrder = 10;
+      const size = rand(.92, 1.08);
+      const home = V(CL.x + (k - (count - 1) / 2) * dx + rand(-.1, .1), CL.y + (1 - r) * dy + rand(-.08, .08), CL.z + rand(-.25, .25));
+      sp.position.copy(home); sp.scale.setScalar(size); scene.add(sp);
+      const ic = { item, sp, mat, home, size, phase: Math.random() * 10, pulse: 0 };
+      icons.push(ic);
+    }
+  });
+  // ligações finas entre ícones vizinhos
+  const pts = [];
+  for (let i = 0; i < icons.length; i++) for (let j = i + 1; j < icons.length; j++)
+    if (icons[i].home.distanceTo(icons[j].home) < 1.55) pts.push(icons[i].home.clone().setZ(CL.z - .3), icons[j].home.clone().setZ(CL.z - .3));
+  const links = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x1f4b99, transparent: true, opacity: .22, fog: false }));
+  links.renderOrder = 9; scene.add(links);
+}
+
+// pacotes de dados (com o ícone da origem) que viajam do conglomerado até o agente
+const PACKETS = 48, packets = [];
+for (let i = 0; i < PACKETS; i++) {
+  const sp = new THREE.Sprite(icons[0].mat); sp.visible = false; sp.renderOrder = 11; scene.add(sp);
+  packets.push({ sp, on: false, t: 0, sp_: 1, a: null, S: V(0, 0, 0), C: V(0, 0, 0) });
+}
+function spawnPacket(a) {
+  const f = packets.find(f => !f.on); if (!f) return;
+  // escolhe um sistema ao acaso, com leve preferência pelos mais próximos do agente
+  let ic = pick(icons); for (let k = 0; k < 2; k++) { const o = pick(icons); if (Math.abs(o.home.x - a.x) < Math.abs(ic.home.x - a.x)) ic = o; }
+  ic.pulse = 1;
+  f.on = true; f.t = 0; f.sp_ = rand(.5, .65); f.a = a;
+  f.S.copy(ic.sp.position); f.C.set(lerp(f.S.x, a.x, .6), Math.max(f.S.y - .5, 3.1), -2.2);
+  f.sp.material = ic.mat; f.sp.visible = true; f.sp.scale.setScalar(.01);
+}
+const _p = new THREE.Vector3();
+function updatePackets(dt, t) {
+  for (const ic of icons) {
+    ic.pulse = Math.max(0, ic.pulse - dt * 1.6);
+    ic.sp.position.y = ic.home.y + Math.sin(t * .9 + ic.phase) * .07;
+    ic.sp.scale.setScalar(ic.size * (1 + Math.sin(ic.pulse * Math.PI) * .28));
+  }
+  for (const f of packets) {
+    if (!f.on) continue;
+    f.t += dt * f.sp_;
+    if (f.t >= 1) { f.on = false; f.sp.visible = false; f.a.recv = 1; continue; }
+    bez(_p, ease(f.t), f.S, f.C, f.a.tipPos);
+    f.sp.position.copy(_p);
+    f.sp.scale.setScalar(.5 * Math.min(1, f.t / .1, (1 - f.t) / .1 + .25));
+  }
+}
+
+// aviso que um agente manda para outro quando delega uma tarefa
+const pings = [];
+const pingGeo = new THREE.OctahedronGeometry(.1);
+function spawnPing(from, to) {
+  let g = pings.find(g => !g.on);
+  if (!g) { g = { mesh: new THREE.Mesh(pingGeo, new THREE.MeshBasicMaterial()), on: false, C: V(0, 0, 0) }; scene.add(g.mesh); pings.push(g); }
+  g.on = true; g.t = 0; g.from = from; g.to = to; g.mesh.visible = true;
+  g.mesh.material.color.copy(glow(to.hex, 1.6));
+  g.C.set((from.x + to.x) / 2, 3.1 + Math.abs(to.x - from.x) * .08, AGENT_Z);
+}
+function updatePings(dt) {
+  for (const g of pings) {
+    if (!g.on) continue;
+    g.t += dt * .7;
+    if (g.t >= 1) { g.on = false; g.mesh.visible = false; g.to.recv = 1; continue; }
+    bez(g.mesh.position, ease(g.t), g.from.tipPos, g.C, g.to.tipPos);
+    g.mesh.rotation.y += dt * 5; g.mesh.rotation.x += dt * 3;
+    g.mesh.scale.setScalar(Math.min(1, g.t / .1, (1 - g.t) / .1));
+  }
+}
+
+/* ---------- máquina de estados do agente ----------
+   work → wait → place → return → (grab → work, se chegou um pedido na bandeja)
+   stuck = travado com uma dúvida, até a pessoa ao lado orientar */
+function startWork(a) {
+  a.state = 'work'; a.timer = 0; a.progress = 0; a.waitT = 0; a.rework = false; a.target = null; a.top = null;
+  a.duration = rand(CONFIG.workMin, CONFIG.workMax);
+  a.stuckAt = Math.random() < CONFIG.stuckChance ? rand(.25, .7) : -1;
+  // às vezes o agente passa o bloco para um colega mais adiante continuar o trabalho
+  const free = agents.slice(a.index + 1, a.index + 5).filter(b => !b.incoming);
+  if (free.length && Math.random() < CONFIG.delegateChance) {
+    const b = pick(free); b.incoming = true;
+    a.piece = makePiece(a.hex, true); a.piece.to = b; a.combine = false;
+  } else { a.piece = makePiece(a.hex); a.combine = Math.random() < CONFIG.combineChance; }
+}
+function startGrab(a) { a.state = 'grab'; a.timer = 0; a.piece = a.inbox; a.inbox = null; }
+function unstick(a) {
+  if (a.state !== 'stuck') return;
+  a.state = 'work'; a.recv = 1; a.qT = .0001;
+  spawnFlash(V(a.x, 2.3, AGENT_Z), a.hex);
+}
+agents.forEach(a => { startWork(a); a.timer = rand(0, a.duration * .9); });
+
+const PLACE_REAL = PLACE_T / CONFIG.pace;   // a esteira anda em tempo real; o braço, no ritmo desacelerado
+const LANES = [-.36, .36];                  // duas faixas na esteira
+// a faixa vai estar livre no ponto de pouso quando a peça chegar lá?
+function laneClear(x, z) {
+  const travel = CONFIG.beltSpeed * PLACE_REAL;
+  for (const p of onBelt) if (Math.abs(p.position.z - z) < .2 && p.position.x > x - travel - .7 && p.position.x < x - travel + .7) return false;
+  return true;
+}
+// item de outro agente chegando, que dá tempo de receber este bloco por cima
+function findCombineTarget(a) {
+  const travel = CONFIG.beltSpeed * PLACE_REAL;
+  for (const p of onBelt)
+    if (!p.reserved && !p.to && p.stack < CONFIG.maxStack && !p.topSpin && p.position.x > a.x - travel - .3 && p.position.x < a.x - travel + .3) return p;
+  return null;
+}
+function freeLane(x) { const first = Math.random() < .5 ? 0 : 1; for (const i of [first, 1 - first]) if (laneClear(x, LANES[i])) return LANES[i]; return null; }
+
+const vL = new THREE.Vector3(), vR = new THREE.Vector3(), mid = new THREE.Vector3(), tgt = new THREE.Vector3();
+
+function updateAgent(a, dt, t) {
+  if (a.state === 'stuck') a.stuckT += dt; else a.timer += dt;
+  a.recv = Math.max(0, a.recv - dt * 2.5); a.tip.scale.setScalar(1 + a.recv * 1.1);
+  a.listen = Math.max(0, a.listen - dt);
+  switch (a.state) {
+    case 'work':
+      a.srcT -= dt; if (a.srcT <= 0) { spawnPacket(a); a.srcT = rand(1.4, 2.8); }   // busca dados no conglomerado
+      a.progress = Math.min(1, a.timer / a.duration);
+      if (a.top) a.top.scale.setScalar(.12 + .88 * easeOut(a.progress));   // o bloco do agente cresce em cima do item recebido
+      if (a.stuckAt >= 0 && a.progress >= a.stuckAt) {
+        a.state = 'stuck'; a.stuckAt = -1; a.stuckT = 0; a.qT = 0;
+        a.human ? a.human.help(a) : 0;
+      } else if (a.progress >= 1) {
+        if (a.top) { const b = a.piece, q = a.top; b.remove(q); stackOn(b, q); b.done = true; a.top = null; a.rework = false; a.combine = false; spawnFlash(b.position, a.hex); }
+        a.state = 'wait'; a.timer = 0;
+      }
+      break;
+    case 'stuck':
+      if (a.stuckT > 9) unstick(a);   // segurança: nunca fica travado para sempre
+      break;
+    case 'wait':
+      a.waitT += dt;
+      { // quem quer empilhar espera um item de outro agente passar; senão, usa uma faixa livre
+        const p = a.piece, can = !p.to && p.stack === 1;
+        const c = can && (a.combine || a.waitT > 1.5) ? findCombineTarget(a) : null;
+        if (c) { c.reserved = true; a.target = c; a.state = 'place'; a.timer = 0; }
+        else if (!can || !a.combine || a.waitT >= 5) { const z = freeLane(a.x); if (z !== null) { a.target = null; a.lane = z; a.state = 'place'; a.timer = 0; } }
+      }
+      break;
+    case 'place':
+      if (a.timer >= PLACE_T) {
+        const p = a.piece;
+        if (a.target) {                                                 // EMPILHA no item que vinha passando
+          const base = a.target; scene.remove(p); stackOn(base, p); base.reserved = false;
+          base.getWorldPosition(tgt); tgt.y += base.stackTop - p.shape.hy * 2;
+          spawnFlash(tgt, a.hex);
+          a.human && a.human.react(a.side, true);
+        } else {
+          p.position.set(a.x, BELT_Y + p.shape.hy, a.lane); p.rotation.set(0, p.rotation.y, 0);
+          onBelt.push(p);
+          if (p.to) spawnPing(a, p.to);                                 // item a caminho do colega
+          else { if (p.done) a.incoming = false; a.human && a.human.react(a.side, p.done); }
+        }
+        a.piece = null; a.target = null; a.state = 'return'; a.timer = 0;
+      }
+      break;
+    case 'return':
+      if (a.timer >= .5) a.inbox ? startGrab(a) : startWork(a);
+      break;
+    case 'grab':
+      if (a.timer >= GRAB_T) {
+        a.state = 'work'; a.timer = 0; a.progress = 0; a.rework = true;
+        a.duration = rand(CONFIG.workMin, CONFIG.workMax) * .75; a.stuckAt = -1;
+        const b = a.piece, q = makePiece(a.hex); b.to = null;            // trabalha no item recebido: soma o próprio bloco por cima
+        scene.remove(q); b.add(q); q.position.set(0, b.stackTop + q.shape.hy, 0); a.top = q;
+      }
+      break;
+  }
+
+  // ----- pose -----
+  const k = a.timer, st = a.state;
+  const working = st === 'work', stuck = st === 'stuck';
+  let twistT = 0;
+  if (st === 'place') a.blend = ease(Math.min(1, k / GRAB_END));
+  else if (st === 'return') a.blend = 1 - ease(Math.min(1, k / .5));
+  else if (st === 'grab') { const u = k / GRAB_T; a.blend = u < .45 ? ease(u / .45) : 1 - ease((u - .45) / .55); twistT = -.75 * (u < .45 ? ease(u / .45) : 1 - ease((u - .45) / .55)); }
+  else a.blend = 0;
+  a.twist = lerp(a.twist, twistT, Math.min(1, dt * 8));
+  a.upper.rotation.y = a.twist;
+  a.arms.forEach((arm, i) => {
+    const j = working ? Math.sin(t * 9 + a.phase + i * Math.PI) * .07 : 0;
+    arm.sh.rotation.x = lerp(REST.s + j, REACH.s, a.blend);
+    arm.el.rotation.x = lerp(REST.e - j, REACH.e, a.blend);
+  });
+  a.upper.position.y = stuck ? 0 : Math.sin(t * 2 + a.phase) * .025;
+  const lookT = stuck ? -a.side * .7 : a.listen > 0 ? -a.side * .6 : st === 'wait' ? -.55 : 0;
+  a.lookY = lerp(a.lookY, lookT, Math.min(1, dt * 5));
+  a.tilt = lerp(a.tilt, stuck ? .22 : 0, Math.min(1, dt * 5));
+  a.head.rotation.set(a.blend * .35 + (working ? .12 : 0), a.lookY, a.tilt);
+  a.blinkAt -= dt;
+  let blink = a.blinkAt < 0 && a.blinkAt > -.12 ? .1 : 1;
+  if (a.blinkAt < -.12) a.blinkAt = rand(2, 5);
+  if (stuck) blink = Math.sin(t * 5) > .6 ? .15 : .45;
+  a.eyes.forEach(e => e.scale.y = blink);
+  a.tip.visible = st === 'wait' || stuck ? Math.sin(t * 14) > 0 : true;
+  a.holo.quaternion.copy(camera.quaternion);
+  a.ringMat.uniforms.uP.value = working || stuck ? a.progress : st === 'wait' ? 1 : 0;
+  a.ringMat.uniforms.uPulse.value = st === 'wait' ? .6 + .4 * Math.sin(t * 8) : 0;
+  a.holo.visible = working || st === 'wait';
+  // "?" sobre a cabeça: aparece ao travar, some ao destravar
+  if (stuck) { a.qT = Math.min(1, a.qT + dt * 4); a.qmark.visible = true; }
+  else if (a.qT > 0) { a.qT = Math.max(0, a.qT - dt * 5); a.qmark.visible = a.qT > 0; }
+  if (a.qmark.visible) {
+    const s = .62 * (stuck ? easeOut(a.qT) * (1 + Math.sin(t * 4) * .06) : a.qT);
+    a.qmark.scale.setScalar(Math.max(.001, s)); a.qmark.position.y = 2.42 + Math.sin(t * 2.4) * .05;
+  }
+
+  // ----- peça nas mãos -----
+  const p = a.piece; if (!p) return;
+  a.g.updateMatrixWorld(true);
+  a.arms[0].hand.getWorldPosition(vL); a.arms[1].hand.getWorldPosition(vR);
+  mid.addVectors(vL, vR).multiplyScalar(.5);
+  if (working || stuck || st === 'wait') {
+    mid.y += .2 + (stuck ? 0 : Math.sin(t * 3 + a.phase) * .03); mid.z += .06;
+    p.position.copy(mid);
+    p.scale.setScalar(working || stuck ? (a.rework ? 1 : .12 + .88 * easeOut(a.progress)) : 1);
+    if (!stuck) p.rotation.y += dt * 1.6;
+  } else if (st === 'place') {
+    p.scale.setScalar(1); mid.y += .2;
+    if (k < GRAB_END) p.position.copy(mid);
+    else {
+      const u = ease((k - GRAB_END) / (PLACE_T - GRAB_END));
+      if (a.target) { a.target.getWorldPosition(tgt); tgt.y += a.target.stackTop + p.shape.hy; p.rotation.y = lerp(p.rotation.y, a.target.rotation.y, u); }
+      else tgt.set(a.x, BELT_Y + p.shape.hy, a.lane);
+      p.position.lerpVectors(mid, tgt, u);
+      p.position.y += Math.sin(Math.PI * u) * .18;
+    }
+  } else if (st === 'grab') {
+    const u = k / GRAB_T; mid.y += .2; mid.z += .06;
+    tgt.set(a.tray.x, a.tray.y + p.shape.hy, a.tray.z);
+    if (u < .45) p.position.copy(tgt);
+    else { const w = ease((u - .45) / .55); p.position.lerpVectors(tgt, mid, w); p.position.y += Math.sin(Math.PI * w) * .12; }
+  }
+}
+
+/* ---------- pessoas: uma entre cada dupla de agentes, com notebook ---------- */
+const SKIN = [0xf1c27d, 0xe0ac69, 0xc68642, 0x8d5524, 0x5c3a21, 0xffdbac];
+const HAIR = [0x1b1b1b, 0x3b2a1a, 0x6b4423, 0xa0522d, 0xd6b370, 0x2a2a2a];
+const SHIRT = [0x1f4b99, 0xffffff, 0x0f766e, 0x7c3aed, 0x071a3d, 0xe11d48, 0xf59e0b];
+const PANTS = [0x1e293b, 0x111827, 0x3f3f46, 0x44403c];
+const humanMats = new Map();
+const hm = hex => { if (!humanMats.has(hex)) humanMats.set(hex, new THREE.MeshStandardMaterial({ color: hex, roughness: .75, metalness: 0 })); return humanMats.get(hex); };
+const H = {
+  leg: new THREE.CapsuleGeometry(.085, .62, 4, 10), shoe: new RoundedBoxGeometry(.13, .08, .24, 2, .03),
+  torso: new RoundedBoxGeometry(.44, .62, .25, 4, .1), neck: new THREE.CylinderGeometry(.05, .055, .1, 12),
+  head: new THREE.SphereGeometry(.15, 24, 18), hair: new THREE.SphereGeometry(.158, 24, 14, 0, Math.PI * 2, 0, Math.PI * .55),
+  bun: new THREE.SphereGeometry(.07, 14, 10), longHair: new THREE.CapsuleGeometry(.12, .2, 4, 10),
+  eye: new THREE.SphereGeometry(.016, 8, 6), upper: new THREE.CapsuleGeometry(.055, .22, 4, 8),
+  fore: new THREE.CapsuleGeometry(.05, .2, 4, 8), hand: new THREE.SphereGeometry(.05, 12, 8),
+  deskTop: new RoundedBoxGeometry(.62, .04, .44, 2, .015), deskPole: new THREE.CylinderGeometry(.035, .035, 1.0, 12), deskFoot: new THREE.CylinderGeometry(.2, .22, .04, 24),
+  nbBase: new RoundedBoxGeometry(.4, .022, .27, 2, .008), nbLid: new RoundedBoxGeometry(.4, .27, .016, 2, .006),
+  nbScreen: new THREE.PlaneGeometry(.35, .22), nbKeys: new THREE.PlaneGeometry(.33, .14), nbLight: new THREE.CircleGeometry(.035, 20)
+};
+const eyeMat = new THREE.MeshBasicMaterial({ color: 0x0b0f17 });
+const nbShell = new THREE.MeshStandardMaterial({ color: 0xc9d2e3, roughness: .35, metalness: .6 });
+const nbKeysMat = new THREE.MeshStandardMaterial({ color: 0x24365f, roughness: .8 });
+const deskMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .6 });
+const LIGHT_IDLE = new THREE.Color(0x5fd3ff).multiplyScalar(1.3), LIGHT_OK = new THREE.Color(0x7ee2a8).multiplyScalar(2.4), LIGHT_WARN = new THREE.Color(0xfbbf24).multiplyScalar(2.4);
+const humans = [];
+
+function createHuman(x) {
+  const g = new THREE.Group(); g.position.set(x, 0, -1.9);
+  const skin = hm(pick(SKIN)), hair = hm(pick(HAIR)), shirt = hm(pick(SHIRT)), pants = hm(pick(PANTS)), shoe = hm(0x0f172a);
+  const body = new THREE.Group(); g.add(body);
+  [-.1, .1].forEach(lx => { add(body, H.leg, pants, lx, .42, 0); add(body, H.shoe, shoe, lx, .04, .04); });
+  const chest = new THREE.Group(); chest.position.y = .82; body.add(chest);   // pivô do quadril (para inclinar)
+  add(chest, H.torso, shirt, 0, .32, 0);
+  add(chest, H.neck, skin, 0, .68, 0);
+  const head = new THREE.Group(); head.position.y = .82; chest.add(head);
+  add(head, H.head, skin);
+  const style = Math.floor(Math.random() * 3);
+  const cap = add(head, H.hair, hair, 0, .015, -.012); cap.rotation.x = -.25;
+  if (style === 1) add(head, H.bun, hair, 0, .1, -.15);
+  if (style === 2) add(head, H.longHair, hair, 0, -.12, -.09);
+  [-.05, .05].forEach(ex => add(head, H.eye, eyeMat, ex, .015, .138));
+  const arms = [-1, 1].map(s => {
+    const sh = new THREE.Group(); sh.position.set(s * .27, .56, 0); sh.rotation.order = 'ZXY'; chest.add(sh);
+    add(sh, H.upper, shirt, 0, -.15, 0);
+    const el = new THREE.Group(); el.position.y = -.3; sh.add(el);
+    add(el, H.fore, skin, 0, -.13, 0); add(el, H.hand, skin, 0, -.27, 0);
+    sh.rotation.set(-.5, 0, -s * .16); el.rotation.x = -1.0;
+    return { sh, el, s };
+  });
+  // mesa alta com notebook
+  add(g, H.deskFoot, darkMetal, 0, .02, .5); add(g, H.deskPole, darkMetal, 0, .52, .5); add(g, H.deskTop, deskMat, 0, 1.03, .48);
+  const nb = new THREE.Group(); nb.position.set(0, 1.062, .47); g.add(nb);
+  add(nb, H.nbBase, nbShell);
+  const keys = new THREE.Mesh(H.nbKeys, nbKeysMat); keys.rotation.x = -Math.PI / 2; keys.position.set(0, .0125, -.03); nb.add(keys);
+  const lid = new THREE.Group(); lid.position.set(0, .01, .135); lid.rotation.x = .32; nb.add(lid);
+  add(lid, H.nbLid, nbShell, 0, .135, 0);
+  const screenMat = new THREE.MeshBasicMaterial({ color: LIGHT_IDLE.clone() });
+  const screen = new THREE.Mesh(H.nbScreen, screenMat); screen.rotation.y = Math.PI; screen.position.set(0, .135, -.009); lid.add(screen);
+  const lightMat = new THREE.MeshBasicMaterial({ color: LIGHT_IDLE.clone() });
+  const light = new THREE.Mesh(H.nbLight, lightMat); light.position.set(0, .135, .009); lid.add(light);
+  const bubble = new THREE.Sprite(spriteMat(BUBBLES['Aprovado!'])); bubble.center.set(.5, 0); bubble.visible = false; bubble.renderOrder = 12; g.add(bubble);
+  scene.add(g);
+
+  const h = { g, body, chest, head, arms, screenMat, lightMat, bubble, phase: Math.random() * 10, pair: [null, null],
+    mode: 'watch', side: Math.random() < .5 ? -1 : 1, modeT: rand(1.5, 3.5), nod: 0, flash: 0, flashCol: LIGHT_OK,
+    yaw: 0, pitch: 0, talkT: rand(2, 9), bubT: -1, bubDur: 2, queue: [], helpT: 0, point: 0 };
+  // fala alguma coisa para o agente da esquerda (-1) ou da direita (+1)
+  h.say = (tex, side, dur = 2.2) => {
+    h.side = side; h.mode = 'watch'; h.modeT = Math.max(h.modeT, dur);
+    h.bubble.material.map = tex; h.bubble.userData = tex.userData;
+    h.bubble.position.set(side * .5, 1.92, .12); h.bubble.visible = true; h.bubT = 0; h.bubDur = dur;
+    const a = h.pair[side < 0 ? 0 : 1]; if (a) a.listen = dur;
+  };
+  // reage a uma entrega: aprova; se o item junta o trabalho de mais de um agente, comemora
+  h.react = (side, done) => {
+    if (h.queue.length) return;
+    h.nod = 1; h.flash = 1; h.flashCol = LIGHT_OK;
+    h.say(BUBBLES[done ? 'Boa!' : 'Aprovado!'], side, 2);
+  };
+  // um agente travou com uma dúvida: a pessoa vai orientar
+  h.help = a => { h.queue.push(a); };
+  humans.push(h);
+  return h;
+}
+for (let i = 0; i + 1 < agents.length; i += 2) {
+  const L = agents[i], R = agents[i + 1];
+  const h = createHuman((L.x + R.x) / 2);
+  L.human = h; L.side = -1; R.human = h; R.side = 1; h.pair = [L, R];
+}
+
+function updateHuman(h, dt, t) {
+  h.modeT -= dt;
+  // destravar um agente tem prioridade sobre todo o resto
+  const stuck = h.queue[0];
+  if (stuck) {
+    if (stuck.state !== 'stuck') { h.queue.shift(); h.helpT = 0; }
+    else {
+      const before = h.helpT; h.helpT += dt;
+      h.side = stuck.side; h.mode = 'watch'; h.modeT = 1.5;
+      if (before < 1.4 && h.helpT >= 1.4) { h.say(MARK_X, stuck.side, 1.8); h.point = 1; h.flash = 1; h.flashCol = LIGHT_WARN; }
+      if (h.helpT >= 2.4) { unstick(stuck); stuck.listen = 1.2; h.queue.shift(); h.helpT = 0; h.talkT = rand(5, 9); }
+    }
+  } else {
+    if (h.modeT <= 0) {
+      if (h.mode === 'watch') { h.mode = 'note'; h.modeT = rand(1.5, 3); }
+      else { h.mode = 'watch'; h.side = Math.random() < .5 ? -1 : 1; h.modeT = rand(2, 4); }
+    }
+    // de tempos em tempos, a pessoa orienta um dos agentes em voz alta
+    h.talkT -= dt;
+    if (h.talkT <= 0 && h.bubT < 0) {
+      const side = Math.random() < .5 ? -1 : 1, a = h.pair[side < 0 ? 0 : 1];
+      if (a && (a.state === 'work' || a.state === 'wait')) { h.say(BUBBLES[pick(PHRASES)], side, 2.6); h.point = 1; }
+      h.talkT = rand(6, 12);
+    }
+  }
+  const tYaw = h.mode === 'watch' ? h.side * .85 : 0;
+  const tPitch = h.mode === 'note' ? .42 : .06;
+  h.yaw = lerp(h.yaw, tYaw, Math.min(1, dt * 4));
+  h.pitch = lerp(h.pitch, tPitch, Math.min(1, dt * 4));
+  h.nod = Math.max(0, h.nod - dt * 1.6);
+  const talking = h.bubT >= 0 ? Math.sin(t * 16) * .03 : 0;
+  const nod = Math.sin((1 - h.nod) * Math.PI * 4) * .18 * h.nod;
+  h.head.rotation.set(h.pitch + nod + talking, h.yaw, 0);
+  h.body.rotation.y = h.yaw * .35;
+  h.chest.rotation.z = Math.sin(t * .8 + h.phase) * .025;             // troca o peso de perna
+  h.chest.position.y = .82 + Math.sin(t * 1.6 + h.phase) * .006;      // respiração
+  // digita no notebook; ao falar, aponta com a mão do lado do agente
+  h.point = Math.max(0, h.point - dt * .55);
+  const gesture = Math.sin(Math.min(1, h.point * 1.6) * Math.PI / 2);
+  h.arms.forEach((arm, i) => {
+    const tap = h.mode === 'note' ? Math.max(0, Math.sin(t * 11 + h.phase + i * 2)) * .14 : 0;
+    const g = (arm.s === h.side ? gesture : 0);
+    arm.el.rotation.x = -1.0 - tap - g * .5;
+    arm.sh.rotation.z = -arm.s * (.16 + g * .75);
+    arm.sh.rotation.x = -.5 - g * .25;
+  });
+  h.flash = Math.max(0, h.flash - dt * .9);
+  h.lightMat.color.copy(LIGHT_IDLE).lerp(h.flashCol, h.flash);
+  h.screenMat.color.copy(h.lightMat.color);
+  if (h.bubT >= 0) {
+    h.bubT += dt;
+    const u = h.bubT / h.bubDur, sIn = easeOut(Math.min(1, h.bubT / .35)), sOut = 1 - clamp((u - .85) / .15, 0, 1);
+    const k = Math.max(.001, sIn * sOut), d = h.bubble.userData;
+    h.bubble.scale.set(d.w * k, d.h * k, 1);
+    h.bubble.position.y = 1.92 + Math.sin(t * 3) * .015;
+    if (u >= 1) { h.bubT = -1; h.bubble.visible = false; }
+  }
+}
+
+/* ---------- pós-processamento ---------- */
+let composer = null, bloomPass = null;
+if (CONFIG.bloom) {
+  composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  bloomPass = new UnrealBloomPass(new THREE.Vector2(1, 1), .32, .45, 1.2);
+  composer.addPass(bloomPass);
+  composer.addPass(new OutputPass());
+}
+
+/* =========================================================
+   CENAS DO SCROLL (uma por seção). A câmera viaja entre elas
+   nos dois sentidos, conforme a posição da página.
+   ========================================================= */
+const CX = SCENE_CX;
+const SHOTS = [
+  { pos: V(CX, 8.6, 15.5),        look: V(CX, 5.45, 0),           fov: 34 }, // 0 · visão geral: conglomerado + agentes + esteira
+  { pos: V(-.3, 3.0, 7.4),        look: V(-.7, 1.3, -1.6),        fov: 34 }, // 1 · produtividade: dois agentes e a pessoa entre eles
+  { pos: V(8.7, 2.7, 5.4),        look: V(9.3, 1.5, -1.7),        fov: 34 }, // 2 · pessoas orientam (falas, "?" e "!")
+  { pos: V(CX - 4.0, 4.2, 13.5),  look: V(CX - 4.0, 3.0, -3),     fov: 36 }, // 3 · integrações
+  { pos: V(12.2, 3.4, 7.6),       look: V(16.2, 1.0, -.9),        fov: 36 }, // 4 · delegação entre agentes
+  { pos: V(22.4, 5.4, 9.4),       look: V(28.6, 2.3, 0),          fov: 36 }, // 5 · central de entregas (caso)
+  { pos: V(CX, 18, 18),           look: V(CX + 4.5, 0, 1.5),      fov: 40 }  // 6 · visão aérea
+];
+const MOBILE_SHOTS = [null, { look: V(1.5, -.3, -1.6) }, { look: V(7.5, .1, -1.7) }, { look: V(CX, -.5, -3) }, { look: V(13.6, -.9, -.9) }, { look: V(30.5, -1.3, 0) }, { look: V(CX + 4.5, 0, 4) }];
+let shots = SHOTS;
+function buildShots() {
+  const aspect = innerWidth / innerHeight;
+  shots = SHOTS.map((s, i) => {
+    const look = (aspect < 1 && MOBILE_SHOTS[i]) ? MOBILE_SHOTS[i].look.clone() : s.look.clone();
+    const k = i === 0 ? clamp(1.35 / aspect, 1, 2.0) : clamp(1.15 / aspect, 1, 1.9);
+    if (i === 0) look.y += (k - 1) * 2.2;
+    const pos = look.clone().add(s.pos.clone().sub(s.look).multiplyScalar(k));
+    return { pos, look, fov: s.fov };
+  });
+}
+
+const camPos = new THREE.Vector3(), camLook = new THREE.Vector3(), tPos = new THREE.Vector3(), tLook = new THREE.Vector3();
+let fovNow = 34, scrollS = 0, firstFrame = true;
+const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+
+function scrollState() {
+  const max = shots.length - 1;
+  scrollS = clamp(tourProgress(), 0, max);
+  const i = Math.min(Math.floor(scrollS), max - 1), f = scrollS - i, e = smoother(f);
+  const A = shots[i], B = shots[i + 1];
+  tPos.lerpVectors(A.pos, B.pos, e);
+  tLook.lerpVectors(A.look, B.look, e);
+  // no meio da viagem, a câmera "respira" para fora (efeito de transição)
+  const mid = Math.sin(Math.PI * f);
+  return { fov: lerp(A.fov, B.fov, e) + mid * 6, mid, i, f };
+}
+
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false);
+  if (composer) composer.setSize(w, h);
+  camera.aspect = w / h;
+  buildShots();
+}
+addEventListener('resize', () => { resize(); if (reduceMotion) render(0); });
+addEventListener('pointermove', e => { mouse.tx = (e.clientX / innerWidth - .5) * 2; mouse.ty = (e.clientY / innerHeight - .5) * 2; });
+
+/* ---------- loop ---------- */
+let time = 0;
+function update(dt) {
+  // a esteira anda em tempo real; todo o resto segue o ritmo desacelerado
+  const s = dt * CONFIG.pace;
+  time += s;
+  beltTex.offset.x -= (CONFIG.beltSpeed * dt) / TILE;
+  trailMat.uniforms.uTime.value = time;
+  for (let i = onBelt.length - 1; i >= 0; i--) {
+    const p = onBelt[i];
+    p.position.x += CONFIG.beltSpeed * dt;
+    if (p.shape.spin) p.rotation.y += s * 1.2;
+    for (const e of p.extra) if (e.shape.spin) e.rotation.y += s * 1.2;
+    if (p.bump > 0) { p.bump = Math.max(0, p.bump - s * 3); p.scale.setScalar(1 + Math.sin(p.bump * Math.PI) * .15); }
+    if (p.to && p.position.x >= p.to.tray.x) {               // pedido chegou: sai da esteira para a bandeja do colega
+      onBelt.splice(i, 1); p.position.x = p.to.tray.x;
+      diverts.push({ p, t: 0, b: p.to, z0: p.position.z }); continue;
+    }
+    const enter = p.position.x - (BELT_END - .7);           // entra no portal
+    if (enter > 0) {
+      p.scale.setScalar(Math.max(.001, 1 - enter / .8));
+      if (enter >= .8) { freeItem(p); onBelt.splice(i, 1); hub.pulse = 1; hub.bars.shift(); hub.bars.push(rand(.3, 1)); hub.dirty = true; }
+    }
+  }
+  for (let i = diverts.length - 1; i >= 0; i--) {
+    const d = diverts[i], p = d.p; d.t = Math.min(1, d.t + dt / .7);
+    const u = ease(d.t);
+    p.position.set(d.b.tray.x, lerp(BELT_Y, d.b.tray.y, u) + p.shape.hy + Math.sin(Math.PI * u) * .3, lerp(d.z0, d.b.tray.z, u));
+    if (d.t >= 1) { d.b.inbox = p; d.b.recv = 1; diverts.splice(i, 1); }
+  }
+  for (const a of agents) updateAgent(a, s, time);
+  updatePackets(s, time);
+  updatePings(s);
+  for (const h of humans) updateHuman(h, s, time);
+  for (const f of flashes) if (f.visible) {
+    f.t += s; const u = f.t / .5;
+    f.scale.setScalar(1 + u * 1.6); f.material.opacity = 1 - u;
+    if (u >= 1) f.visible = false;
+  }
+  hub.pulse = Math.max(0, hub.pulse - s * 2.5);
+  hub.ring1.rotation.x += s * .6; hub.ring2.rotation.x -= s * .35;
+  hub.ring1.scale.setScalar(1 + hub.pulse * .12);
+  hub.core.rotation.y += s * .8; hub.cage.rotation.y -= s * .4; hub.cage.rotation.x += s * .2;
+  hub.coreMat.color.copy(glow(0x5fd3ff, 1.4 + hub.pulse * 2.5));
+  hub.core.scale.setScalar(1 + hub.pulse * .25);
+  if (hub.dirty) drawHubPanel();
+}
+function render(dt) {
+  const st = scrollState();
+  const damp = firstFrame || reduceMotion ? 1 : 1 - Math.exp(-dt * 5);
+  camPos.lerp(tPos, damp); camLook.lerp(tLook, damp);
+  fovNow = lerp(fovNow, st.fov, damp);
+  firstFrame = false;
+  mouse.x = lerp(mouse.x, mouse.tx, .04); mouse.y = lerp(mouse.y, mouse.ty, .04);
+  const par = reduceMotion ? 0 : 1;
+  camera.position.set(camPos.x + mouse.x * .8 * par, camPos.y - mouse.y * .3 * par, camPos.z);
+  camera.lookAt(camLook);
+  camera.fov = fovNow; camera.updateProjectionMatrix();
+  const d = camera.position.distanceTo(camLook);
+  scene.fog.near = d - 3; scene.fog.far = d + 26;
+  if (bloomPass) bloomPass.strength = .32 + st.mid * .2;
+  composer ? composer.render() : renderer.render(scene, camera);
+}
+
+resize();
+for (let i = 0; i < 70 * 30; i++) update(1 / 30);   // pré-aquece: a esteira já começa com itens
+render(0);
+
+const clock = new THREE.Clock();
+function loop() {
+  requestAnimationFrame(loop);
+  const dt = Math.min(clock.getDelta(), 1 / 20);
+  if (document.hidden || window.__paused || !tourVisible()) return;
+  update(dt); render(dt);
+}
+if (reduceMotion) addEventListener('scroll', () => { if (tourVisible()) render(0); }, { passive: true });
+else loop();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { hub.dirty = true; });
+
 </script>
 </body>
 </html>
