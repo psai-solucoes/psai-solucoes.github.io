@@ -433,12 +433,156 @@ html:not(.has3d) #tour .stage{background:radial-gradient(900px 600px at 30% 30%,
 @media (max-width:600px){.stat b{font-size:44px}}
 .rot{margin-right:-.12em}
 .tsec .tcard,.tsec.center .tcard{background:rgba(8,10,22,.78)}
+/* ===== hero + demo v4 (14/12): agentes trabalhando ===== */
+@property --ga{syntax:'<angle>';inherits:false;initial-value:0deg}
+.hero .wrap{position:relative;z-index:2}
+.hfx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hglow{position:absolute;left:50%;top:110px;width:1080px;height:560px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(91,140,255,.30),rgba(184,140,255,.12) 55%,transparent);z-index:1;pointer-events:none;animation:hglow 9s ease-in-out infinite alternate}
+@keyframes hglow{from{opacity:.55;transform:translateX(-50%) scale(.92)}to{opacity:1;transform:translateX(-50%) scale(1.06)}}
+.hero h1.hh{font-size:clamp(36px,6vw,82px);max-width:1120px;line-height:1.03;margin:26px auto 24px}
+.hh .w{display:inline-block;animation:wup .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms + .1s)}
+@keyframes wup{from{opacity:0;transform:translateY(.45em);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.kww{position:relative;white-space:nowrap}
+em.gi.kw{margin-right:-.08em;background-image:linear-gradient(92deg,#8AE9FF 0%,#5B8CFF 25%,#B88CFF 50%,#5B8CFF 75%,#8AE9FF 100%);background-size:200% 100%;animation:kws 7s linear infinite}
+@keyframes kws{to{background-position:-200% 0}}
+.kwu{position:absolute;left:1%;bottom:-.2em;width:calc(100% - .4em);height:.24em;overflow:visible}
+.kwu path{fill:none;stroke:url(#gIc);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:kwd 1.1s 1s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes kwd{to{stroke-dashoffset:0}}
+.hero p.sub{max-width:660px}
+.hero p.sub strong{color:#fff;font-weight:700}
+/* notificações dos agentes em volta do título */
+.hn{position:absolute;left:0;right:0;top:0;height:0;z-index:3;pointer-events:none}
+.nf{position:absolute;width:262px;text-align:left;opacity:0;animation:nfin .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(1.2s + var(--i)*.25s)}
+.nf.p1{left:-96px;top:408px}.nf.p2{right:-96px;top:388px}.nf.p3{left:-56px;top:536px}.nf.p4{right:-56px;top:520px}
+@keyframes nfin{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.nfi{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(14,17,32,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 32px -10px rgba(91,140,255,.55);animation:bob 6s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-1.6s)}
+@keyframes bob{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+.nic{width:30px;height:30px;border-radius:9px;background:var(--g);display:grid;place-items:center;flex:none;box-shadow:0 0 16px -2px rgba(91,140,255,.7)}
+.ntx{min-width:0;flex:1}
+.ntx.fx{animation:fx .5s ease}
+@keyframes fx{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.ntx small{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--tx2);line-height:1.2}
+.ntx small i{font-style:normal;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.4)}
+.ntx b{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#fff;line-height:1.3;margin-top:3px}
+.st{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:800;flex:none}
+.st.ok{background:rgba(59,227,138,.18);color:#3BE38A}
+.st.wait{background:rgba(255,154,92,.18);color:#FFB27A}
+.st.run{border:2px solid rgba(138,233,255,.22);border-top-color:#8AE9FF;animation:spin .7s linear infinite}
+.st.run+span{color:var(--tx2);font-weight:500}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* demo: janela de app em vidro com brilho na borda */
+.demo{isolation:isolate;max-width:940px;border:0;border-radius:20px;background:linear-gradient(180deg,rgba(20,24,44,.82),rgba(8,10,22,.88));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 120px -20px rgba(0,0,0,.75),0 0 110px -30px rgba(91,140,255,.6);scroll-margin-top:24px}
+.demo:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.3px;background:conic-gradient(from var(--ga),rgba(138,233,255,0) 0deg,rgba(138,233,255,.95) 55deg,rgba(91,140,255,.75) 105deg,rgba(184,140,255,0) 165deg,rgba(184,140,255,0) 195deg,rgba(184,140,255,.85) 255deg,rgba(138,233,255,0) 325deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ga 9s linear infinite;pointer-events:none;z-index:4}
+@keyframes ga{to{--ga:360deg}}
+.demo .demo-top{flex-wrap:nowrap;padding:12px 16px;background:rgba(255,255,255,.025);border-bottom:1px solid rgba(255,255,255,.07)}
+.demo .demo-top span{font-size:12px;color:inherit}
+.dt-l{display:flex;align-items:center;gap:10px;min-width:0}
+.demo .lights{display:flex;gap:6px;margin-right:4px}
+.lights i{width:10px;height:10px;border-radius:50%;background:#ff5f57;opacity:.75}.lights i+i{background:#febc2e}.lights i+i+i{background:#28c840}
+.demo .dt-dot{width:24px;height:24px;border-radius:8px;background:var(--g);display:grid;place-items:center;flex:none;box-shadow:0 0 16px rgba(91,140,255,.65)}
+.dt-ag{font:700 14px Inter,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo .dt-st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#3BE38A;padding:3px 10px;border-radius:999px;background:rgba(59,227,138,.1);white-space:nowrap;transition:color .3s,background .3s}
+.dt-st i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.demo .dt-st.run{color:#8AE9FF;background:rgba(138,233,255,.1)}.dt-st.run i{animation:blink 1s infinite}
+.demo .dt-st.wait{color:#FFB27A;background:rgba(255,154,92,.12)}
+@keyframes blink{50%{opacity:.25}}
+.dt-r{display:flex;align-items:center;gap:10px;flex:none}
+.demo .pz{font-size:11.5px;color:var(--tx2);opacity:0;transition:opacity .25s}
+.demo.paused .pz{opacity:1}
+.demo .selo-il{font-size:11.5px;color:#FFD08A;background:rgba(255,154,92,.12);border:1px solid rgba(255,154,92,.3)}
+.demo-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.06)}
+.dt-cap{font-size:13px;color:var(--tx2)}
+.demo .tab{position:relative;overflow:hidden}
+.tp{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--g)}
+.demo .chat{height:500px;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;overflow:hidden;padding:18px 20px 22px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 60px);mask-image:linear-gradient(180deg,transparent 0,#000 60px)}
+.demo .chat>*{flex:none}
+.demo .msg{animation:grow .55s cubic-bezier(.2,.8,.2,1) forwards}
+.demo .msg.you{align-self:flex-end}
+.demo .msg.bot{align-self:flex-start;width:min(560px,78%);background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.09)}
+@keyframes grow{from{opacity:0;transform:translateY(10px);max-height:0}to{opacity:1;transform:none;max-height:640px}}
+.typing{display:inline-flex;gap:5px;padding:4px 0 2px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#8AE9FF;opacity:.35;animation:tdot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.stp{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--tx2);margin-top:7px;animation:grow .4s forwards}
+.stp .sp{width:16px;height:16px;border-radius:50%;border:2px solid rgba(138,233,255,.22);border-top-color:#8AE9FF;animation:spin .7s linear infinite;flex:none}
+.stp.done{color:#e9eeff}
+.stp.done .sp{border:0;animation:none;background:rgba(59,227,138,.16);display:grid;place-items:center}
+.stp.done .sp:after{content:"✓";font-size:10px;color:#3BE38A;font-weight:800}
+.demo .steps{margin-top:2px}
+.demo .steps i{color:#c9d3ee;background:rgba(59,227,138,.08);border:1px solid rgba(59,227,138,.18)}
+.demo .steps i:before{content:"✓ ";color:#3BE38A;font-weight:800}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:2px 0 10px}
+.kpi{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:9px 12px}
+.kpi b{display:block;font:800 22px "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi b em{font:700 11.5px Inter,sans-serif;font-style:normal;color:#3BE38A;margin-left:6px;letter-spacing:0;vertical-align:middle}
+.kpi small{display:block;font-size:12px;color:var(--tx2);line-height:1.3;margin-top:1px}
+.slot{display:inline-block;font-size:12.5px;padding:1px 9px;border-radius:999px;border:1px solid rgba(138,233,255,.35);color:#8AE9FF;background:rgba(138,233,255,.08);margin:3px 3px 0 0;white-space:nowrap}
+.abar{display:flex;gap:3px;height:8px;border-radius:99px;overflow:hidden;margin:0 0 6px}
+.abar i{display:block;height:100%;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.abar i:nth-child(1){background:#3BE38A}.abar i:nth-child(2){background:#FF9A5C}.abar i:nth-child(3){background:rgba(255,255,255,.25)}
+.alg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--tx2);margin-bottom:8px}
+.alg span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:#3BE38A}
+.alg span:nth-child(2):before{background:#FF9A5C}.alg span:nth-child(3):before{background:rgba(255,255,255,.3)}
+.demo .approve b,.demo .approve s{transition:opacity .3s,transform .2s}
+.approve b.press{animation:press .6s}
+@keyframes press{35%{transform:scale(.9);box-shadow:0 0 0 5px rgba(59,227,138,.3)}100%{transform:none;box-shadow:0 0 0 16px rgba(59,227,138,0)}}
+.approve.used b,.approve.used s{opacity:.4}
+.rl{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.35;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);margin-top:7px;animation:grow .45s forwards}
+.rl .st{width:20px;height:20px;font-size:11px}
+.rl.wait{border-color:rgba(255,154,92,.3);background:rgba(255,154,92,.07)}
+.rl.info .st{background:rgba(138,233,255,.14);color:#8AE9FF}
+.rl .okb{margin-left:auto;font-size:12px;font-weight:700;padding:4px 11px;border-radius:7px;background:#3BE38A;color:#05230f;flex:none;animation:okp 1.8s infinite}
+@keyframes okp{0%{box-shadow:0 0 0 0 rgba(59,227,138,.45)}70%,100%{box-shadow:0 0 0 10px rgba(59,227,138,0)}}
+@media (max-width:1239px){
+  .hn{position:relative;height:auto;display:flex;justify-content:center;margin:28px auto 0}
+  .nf{position:relative;left:auto!important;right:auto!important;top:auto!important;width:min(320px,100%)}
+  .nf.p2,.nf.p3,.nf.p4{display:none}
+  .demo{margin-top:40px}
+}
+@media (max-width:640px){
+  .hh br.dk{display:none}
+  .hero h1.hh{text-wrap:balance;font-size:clamp(34px,9.4vw,46px)}
+  .hglow{width:620px;top:140px}
+  .demo .demo-top{flex-wrap:wrap;padding:10px 12px;gap:8px}
+  .demo .lights,.demo .pz{display:none}
+  .dt-ag{font-size:13.5px}
+  .demo-bar{flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px}
+  .demo .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .demo .tabs::-webkit-scrollbar{display:none}
+  .demo .tab{flex:none}
+  .demo .chat{height:580px;padding:14px 12px 16px}
+  .demo .msg{font-size:14px;max-width:94%}
+  .demo .msg.bot{width:94%}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px}
+  .kpi{padding:8px 9px}
+  .kpi b{font-size:18px}
+  .kpi b em{display:block;margin:0}
+  .kpi small{font-size:11.5px}
+  .demo .tab{padding:7px 10px;font-size:13px}
+  .pill{font-size:13px}
+  .pill b{white-space:nowrap}
+  .rl{font-size:13.5px}
+  .rl>span:nth-child(2){flex:1;min-width:0}
+  .demo .dt-dot{display:none}
+  .demo .dt-st{font-size:11px;padding:3px 8px}
+  .dt-ag{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hh .w,.nf,.nfi,em.gi.kw,.hglow,.demo:before,.demo .msg,.stp,.rl,.typing i,.rl .okb,.ntx.fx{animation:none!important;opacity:1;transform:none;filter:none}
+  .hglow{transform:translateX(-50%)}
+  .kwu path{animation:none;stroke-dashoffset:0}
+  .abar i{transition:none}
+  .hfx{display:none}
+}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gIc" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8AE9FF"/><stop offset=".55" stop-color="#5B8CFF"/><stop offset="1" stop-color="#B88CFF"/></linearGradient></defs></svg>
 
 <header class="hero">
+  <canvas class="hfx" id="hfx" aria-hidden="true"></canvas>
+  <div class="hglow" aria-hidden="true"></div>
   <div class="wrap">
     <nav>
       <a class="logo" href="#"><svg class="logo-svg" style="height:34px;width:auto;display:block" viewBox="0 0 236 76" role="img" aria-label="PSAI"><defs><linearGradient id="gN" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7fd8ff"/><stop offset=".6" stop-color="#5b8cff"/><stop offset="1" stop-color="#a98bff"/></linearGradient></defs><rect x="0" y="46" width="17" height="21" rx="4" fill="#6b6e76"/><rect x="21" y="32" width="17" height="35" rx="4" fill="#b3b4b8"/><rect x="42" y="18" width="17" height="49" rx="4" fill="url(#gN)"/><circle cx="50.5" cy="7" r="6.5" fill="url(#gN)"/><text x="72" y="66" fill="#fff" font-family="'Space Grotesk',Inter,Arial,sans-serif" font-weight="700" font-size="64" letter-spacing="-2">PSAI</text></svg></a>
@@ -454,21 +598,37 @@ html:not(.has3d) #tour .stage{background:radial-gradient(900px 600px at 30% 30%,
 
     <div class="hero-in">
       <a class="pill" href="/f/formulario">Diagnóstico grátis de 15 minutos <b>Agendar →</b></a>
-      <h1>A IA dentro da sua <span class="rot" id="rot">operação</span>,<br>como parte da equipe.</h1>
-      <p class="sub">Já pensou ter o assistente virtual Jarvis, do Homem de Ferro, para o seu negócio? E cada pessoa do seu time com um assistente próprio, fazendo o serviço manual e repetitivo e trazendo insights? A PSAI implanta agentes de IA dentro da sua operação: toda a sua empresa a um pedido por texto, com o seu time só aprovando.</p>
+      <h1 class="hh"><span class="w" style="--i:0">Agentes</span> <span class="w" style="--i:1">autônomos</span><br class="dk"> <span class="w" style="--i:2">dentro</span> <span class="w" style="--i:3">da</span> <span class="w" style="--i:4">sua</span> <span class="w kww" style="--i:5"><em class="gi kw">operação</em>,<svg class="kwu" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17 C 70 5, 190 3, 296 13"/></svg></span><br class="dk"> <span class="w" style="--i:6">como</span> <span class="w" style="--i:7">parte</span> <span class="w" style="--i:8">da</span> <span class="w" style="--i:9">equipe.</span></h1>
+      <p class="sub">Como o assistente virtual Jarvis, do Homem de Ferro, só que para a sua empresa: um agente de IA em cada área, que executa tarefas, cruza os dados e traz insights. A rotina sai das mãos do time. <strong>Seu time só aprova.</strong></p>
       <div class="ctas">
         <a class="btn btn-main" href="/f/formulario">Agendar diagnóstico grátis</a>
-        <a class="btn btn-ghost" href="#tour">Ver funcionando</a>
+        <a class="btn btn-ghost" href="#demo">Ver funcionando</a>
       </div>
 
-      <div class="demo" aria-label="Exemplo de conversa com um agente da PSAI">
+      <div class="hn" aria-hidden="true">
+        <div class="nf p1" style="--i:0"><div class="nfi"></div></div>
+        <div class="nf p2" style="--i:1"><div class="nfi"></div></div>
+        <div class="nf p3" style="--i:2"><div class="nfi"></div></div>
+        <div class="nf p4" style="--i:3"><div class="nfi"></div></div>
+      </div>
+
+      <div class="demo" id="demo" role="region" aria-label="Exemplo ilustrativo: agentes da PSAI trabalhando">
         <div class="demo-top">
-          <span>Exemplo: sua empresa a um pedido por texto</span>
-          <div class="tabs" role="tablist">
-            <button class="tab on" data-k="dono" role="tab">Dono</button>
-            <button class="tab" data-k="fin" role="tab">Financeiro</button>
-            <button class="tab" data-k="com" role="tab">Comercial</button>
-            <button class="tab" data-k="age" role="tab">Agenda</button>
+          <div class="dt-l">
+            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="dt-dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="#05060C"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>
+            <b class="dt-ag" id="dtAg">Agente PSAI · Gestão</b>
+            <span class="dt-st" id="dtSt"><i></i><span>pronto</span></span>
+          </div>
+          <div class="dt-r"><span class="pz" aria-hidden="true">❚❚ troca pausada</span><span class="selo-il">exemplo ilustrativo</span></div>
+        </div>
+        <div class="demo-bar">
+          <span class="dt-cap">Sua empresa a um pedido por texto</span>
+          <div class="tabs" role="tablist" aria-label="Escolha a área">
+            <button class="tab on" data-k="dono" role="tab" aria-selected="true">Dono<span class="tp"></span></button>
+            <button class="tab" data-k="fin" role="tab" aria-selected="false">Financeiro<span class="tp"></span></button>
+            <button class="tab" data-k="com" role="tab" aria-selected="false">Comercial<span class="tp"></span></button>
+            <button class="tab" data-k="age" role="tab" aria-selected="false">Agenda<span class="tp"></span></button>
           </div>
         </div>
         <div class="chat" id="chat"></div>
@@ -747,33 +907,136 @@ var MAIL = "mailto:pedrosolucionsia@gmail.com?subject=" + encodeURIComponent("Di
 document.querySelectorAll(".js-mail").forEach(function(a){a.href=MAIL});
 document.getElementById("ano").textContent = new Date().getFullYear();
 
-// Palavra que troca no título
-var words=["operação","cobrança","agenda","pré-venda","gestão"],i=0,rot=document.getElementById("rot");
-setInterval(function(){rot.classList.add("out");setTimeout(function(){i=(i+1)%words.length;rot.textContent=words[i];rot.classList.remove("out")},350)},2200);
+// Hero: fundo com partículas e notificações dos agentes (exemplos)
+(function(){
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SPK='<svg width="14" height="14" viewBox="0 0 24 24" fill="#05060C" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>';
+  var CLK='<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  var NF=[["Financeiro","ok","12 cobranças conferidas"],["Backoffice","ok","Ata da reunião enviada"],["Comercial","wait","Proposta pronta: aguardando seu OK"],["Agenda","ok","2 horários remarcados"],
+          ["Comercial","ok","Lead das 22h qualificado"],["Relatórios","ok","Resumo da semana pronto"],["Financeiro","wait","3 lembretes prontos: aguardando seu OK"],["Sucesso","ok","Pedido do cliente anotado"]];
+  function card(n,run){
+    var ic=run?'<span class="st run"></span><span>trabalhando…</span>':'<span class="st '+n[1]+'">'+(n[1]==='ok'?'✓':CLK)+'</span>'+n[2];
+    return '<span class="nic">'+SPK+'</span><div class="ntx fx"><small><span>Agente '+n[0]+'</span><i>exemplo</i></small><b>'+ic+'</b></div>';
+  }
+  var slots=[].slice.call(document.querySelectorAll('.hn .nfi')),k=0;
+  slots.forEach(function(s,i){s.innerHTML=card(NF[i]);k=i+1});
+  var hero=document.querySelector('.hero'),heroVis=true;
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){heroVis=e[0].isIntersecting}).observe(hero);
+  if(!RM){var turn=0;setInterval(function(){
+    if(!heroVis||document.hidden)return;
+    var vis=slots.filter(function(s){return s.offsetParent!==null});if(!vis.length)return;
+    var s=vis[turn++%vis.length],n=NF[k++%NF.length];
+    s.innerHTML=card(n,true);setTimeout(function(){s.innerHTML=card(n)},1300);
+  },2600);}
 
-// Conversas de exemplo
-var bot='<div class="who"><span class="dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></span>',
-CH={
- dono:[["you","Como fechou a semana?"],
-      ["bot",bot+'Seu assistente PSAI</div>Entraram <b>R$ 38.200</b>, 12% acima da semana passada. <b>3 clientes</b> ainda não pagaram e <b>2 propostas</b> estão sem resposta há 3 dias. Insight: o serviço que mais cresceu foi a manutenção; vale oferecer para a base antiga.<div class="steps"><i>Leu o financeiro</i><i>Cruzou com o comercial</i><i>Achou 1 oportunidade</i></div><div class="approve"><b>Cobrar os 3 clientes</b><s>Ver detalhes</s></div>'],
-      ["you","Cobra os 3 e prepara a oferta de manutenção pra eu aprovar."]],
- fin:[["you","Quem está com pagamento atrasado esta semana?"],
-      ["bot",bot+'Agente do Financeiro</div>Encontrei <b>7 clientes</b> com parcela vencida, total de R$ 4.380. Preparei uma mensagem de lembrete para cada um, no tom da empresa.<div class="steps"><i>Leu a planilha de recebíveis</i><i>Cruzou com o extrato</i><i>Preparou 7 lembretes</i></div><div class="approve"><b>Aprovar envio</b><s>Revisar</s></div>'],
-      ["you","Aprovado. Me avisa quem pagar."]],
- com:[["you","Chegou lead novo pelas redes sociais?"],
-      ["bot",bot+'Agente Comercial</div>Sim, <b>3 leads</b> hoje. Respondi em menos de 2 minutos, fiz as perguntas de qualificação e 2 aceitaram uma reunião. Sugiro quinta às 10h e às 15h.<div class="steps"><i>Respondeu os leads</i><i>Qualificou</i><i>Sugeriu horários</i></div><div class="approve"><b>Confirmar reuniões</b><s>Trocar horário</s></div>'],
-      ["you","Confirma as duas e manda o resumo de cada lead."]],
- age:[["you","Como está a agenda de amanhã?"],
-      ["bot",bot+'Agente da Agenda</div><b>18 horários</b> marcados. Confirmei 15 por mensagem, 2 pediram para remarcar e 1 não respondeu. Tenho 2 encaixes livres às 14h e às 16h30.<div class="steps"><i>Confirmou 15 clientes</i><i>Remarcou 2</i><i>Achou 2 encaixes</i></div><div class="approve"><b>Oferecer encaixes</b><s>Ver agenda</s></div>'],
-      ["you","Pode oferecer os encaixes para a lista de espera."]]
-};
-var chat=document.getElementById("chat"),timers=[];
-function show(k){
-  timers.forEach(clearTimeout);timers=[];chat.innerHTML="";
-  CH[k].forEach(function(m,n){timers.push(setTimeout(function(){var d=document.createElement("div");d.className="msg "+m[0];d.innerHTML=m[1];chat.appendChild(d)},n*900))});
-}
-document.querySelectorAll(".tab").forEach(function(t){t.onclick=function(){document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});t.classList.add("on");show(t.dataset.k)}});
-show("dono");
+  // partículas ligadas (rede de agentes)
+  var cv=document.getElementById('hfx');if(!cv||RM||!cv.getContext)return;
+  var cx=cv.getContext('2d'),W,H,P=[],dpr=Math.min(devicePixelRatio||1,2);
+  function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+    var n=W<700?26:56;P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H*.75,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,r:Math.random()*1.4+.6,c:Math.random()<.5?'138,233,255':'184,140,255'})}
+  size();addEventListener('resize',size);
+  (function draw(){requestAnimationFrame(draw);if(!heroVis||document.hidden)return;
+    cx.clearRect(0,0,W,H);
+    for(var i=0;i<P.length;i++){var p=P[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H*.8)p.vy*=-1;
+      for(var j=i+1;j<P.length;j++){var q=P[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;if(d<15000){cx.strokeStyle='rgba(138,180,255,'+(.13*(1-d/15000))+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}
+      cx.fillStyle='rgba('+p.c+',.55)';cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}
+  })();
+})();
+
+// Demo: o agente trabalhando (exemplos ilustrativos), troca de abas automática com pausa
+(function(){
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var demo=document.getElementById('demo'),chat=document.getElementById('chat'),agEl=document.getElementById('dtAg'),stEl=document.getElementById('dtSt');
+  var tabs=[].slice.call(demo.querySelectorAll('.tab')),ORDER=['dono','fin','com','age'];
+  var SPK='<svg width="12" height="12" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg>';
+  var CLK='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  var S={
+   dono:{ag:'Gestão',ask:'Como fechou a semana?',
+    steps:[['Lendo o financeiro…','Leu o financeiro'],['Cruzando com o comercial…','Cruzou com o comercial'],['Procurando oportunidades…','Achou 1 oportunidade']],
+    kpi:[[38200,1,'entraram na semana','+12%'],[3,0,'clientes ainda não pagaram'],[2,0,'propostas sem resposta há 3 dias']],
+    txt:'<b>Insight:</b> a manutenção foi o serviço que mais cresceu. Vale oferecer para a base antiga.',
+    btn:['Cobrar os 3 clientes','Ver detalhes'],reply:'Cobra os 3 e prepara a oferta de manutenção pra eu aprovar.',
+    exec:[['Enviando as cobranças…','Cobranças enviadas'],['Montando a oferta…','Oferta montada']],
+    res:[['ok','3 cobranças enviadas'],['wait','Oferta de manutenção pronta: aguardando sua aprovação','Aprovar']]},
+   fin:{ag:'Financeiro',ask:'Quem está com pagamento atrasado esta semana?',
+    steps:[['Lendo a planilha de recebíveis…','Leu os recebíveis'],['Cruzando com o extrato…','Cruzou com o extrato'],['Escrevendo os lembretes…','Escreveu 7 lembretes']],
+    kpi:[[7,0,'clientes com parcela vencida'],[4380,1,'em aberto no total']],
+    txt:'Preparei um lembrete para cada um, no tom da empresa. Os maiores valores estão no topo da lista.',
+    btn:['Aprovar envio','Revisar'],reply:'Aprovado. Me avisa quem pagar.',
+    exec:[['Enviando os lembretes…','Lembretes enviados'],['Conferindo o extrato…','Extrato conferido']],
+    res:[['ok','7 lembretes enviados'],['ok','2 já pagaram: baixa feita no financeiro'],['info','Aviso você dos outros 5 até sexta']]},
+   com:{ag:'Comercial',ask:'Chegou lead novo pelas redes sociais?',
+    steps:[['Lendo as mensagens novas…','Leu as mensagens'],['Qualificando os leads…','Qualificou 3 leads'],['Conferindo a sua agenda…','Achou 2 horários']],
+    kpi:[[3,0,'leads novos hoje'],[2,0,'com perfil para reunião']],
+    txt:'Os 2 aceitaram conversar. Horários livres na sua agenda: <span class="slot">qui · 10h</span><span class="slot">qui · 15h</span>',
+    btn:['Confirmar reuniões','Trocar horário'],reply:'Confirma as duas e manda o resumo de cada lead.',
+    exec:[['Marcando na agenda…','Agenda atualizada'],['Escrevendo os resumos…','Resumos prontos']],
+    res:[['ok','2 reuniões marcadas na sua agenda'],['ok','Resumo de cada lead enviado'],['wait','Follow-up do 3º lead pronto: aguardando seu OK','Aprovar']]},
+   age:{ag:'Agenda',ask:'Como está a agenda de amanhã?',
+    steps:[['Abrindo a agenda de amanhã…','Abriu a agenda'],['Confirmando os clientes…','Confirmou 15 clientes'],['Procurando encaixes…','Achou 2 encaixes']],
+    kpi:[[18,0,'horários marcados'],[15,0,'já confirmados'],[2,0,'encaixes livres']],bar:[15,2,1],
+    txt:'Encaixes livres: <span class="slot">14h</span><span class="slot">16h30</span>',
+    btn:['Oferecer encaixes','Ver agenda'],reply:'Pode oferecer os encaixes para a lista de espera.',
+    exec:[['Avisando a lista de espera…','Lista de espera avisada'],['Aguardando as respostas…','1 resposta chegou']],
+    res:[['ok','Encaixes oferecidos para a lista de espera'],['ok','14h preenchido: cliente confirmou'],['wait','16h30: aguardando resposta da lista']]}
+  };
+  // relógio que só anda com a demo visível
+  var clock=0,last=0,waits=[],anims=[],run=0,vis=false,paused=false,started=false,cur='dono',t0=0,TOTAL=21000;
+  function fmt(n,brl){var s=String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');return brl?'R$ '+s:s}
+  function loop(now){var dt=last?Math.min(now-last,100):0;last=now;if(vis&&!document.hidden)clock+=dt;
+    waits=waits.filter(function(w){if(w.r!==run)return false;if(clock>=w.t){w.f();return false}return true});
+    anims=anims.filter(function(a){if(a.r!==run)return false;var p=Math.min(1,(clock-a.s)/a.d),e=1-Math.pow(1-p,3);a.el.firstChild.nodeValue=fmt(Math.round(a.to*e),a.brl);return p<1});
+    var tp=demo.querySelector('.tab.on .tp');if(tp)tp.style.width=Math.min(100,(clock-t0)/TOTAL*100)+'%';
+    requestAnimationFrame(loop)}
+  function w(ms){if(RM)return Promise.resolve();var r=run;return new Promise(function(f){waits.push({t:clock+ms,f:f,r:r})})}
+  function count(el,to,brl){if(RM){el.firstChild.nodeValue=fmt(to,brl);return}anims.push({el:el,to:to,brl:brl,s:clock,d:1300,r:run})}
+  function add(cls,html){var d=document.createElement('div');d.className=cls;d.innerHTML=html;chat.appendChild(d);while(chat.children.length>8)chat.removeChild(chat.firstChild);return d}
+  function status(c,t){stEl.className='dt-st '+c;stEl.lastChild.textContent=t}
+  function who(s){return '<div class="who"><span class="dot">'+SPK+'</span>Agente PSAI · '+s.ag+'</div>'}
+  async function work(s,list,r){
+    var b=add('msg bot work',who(s)+'<span class="typing"><i></i><i></i><i></i></span>');status('run','trabalhando');
+    await w(800);if(r!==run)return b;b.querySelector('.typing').remove();
+    for(var i=0;i<list.length;i++){var st=document.createElement('div');st.className='stp';st.innerHTML='<span class="sp"></span><span>'+list[i][0]+'</span>';b.appendChild(st);
+      await w(950);if(r!==run)return b;st.className='stp done';st.lastChild.textContent=list[i][1];await w(220);if(r!==run)return b}
+    return b}
+  function collapse(b,s,list){b.innerHTML=who(s)+'<div class="steps">'+list.map(function(x){return '<i>'+x[1]+'</i>'}).join('')+'</div>'}
+  async function play(k){
+    var r=++run,s=S[k];cur=k;t0=clock;chat.innerHTML='';agEl.textContent='Agente PSAI · '+s.ag;status('','pronto');
+    tabs.forEach(function(t){var on=t.dataset.k===k;t.classList.toggle('on',on);t.setAttribute('aria-selected',on);t.querySelector('.tp').style.width='0'});
+    await w(350);if(r!==run)return;
+    add('msg you',s.ask);await w(700);if(r!==run)return;
+    var b=await work(s,s.steps,r);if(r!==run)return;
+    await w(250);if(r!==run)return;collapse(b,s,s.steps);
+    var h=who(s)+'<div class="kpis">'+s.kpi.map(function(q){return '<div class="kpi"><b><span>0</span>'+(q[3]?'<em>'+q[3]+'</em>':'')+'</b><small>'+q[2]+'</small></div>'}).join('')+'</div>';
+    if(s.bar)h+='<div class="abar"><i></i><i></i><i></i></div><div class="alg"><span>15 confirmados</span><span>2 pediram para remarcar</span><span>1 sem resposta</span></div>';
+    h+=s.txt+'<div class="approve"><b>'+s.btn[0]+'</b><s>'+s.btn[1]+'</s></div>';
+    var a=add('msg bot',h);status('wait','aguardando você');
+    [].forEach.call(a.querySelectorAll('.kpi b span'),function(el,i){el.textContent='0';count(el,s.kpi[i][0],!!s.kpi[i][1])});
+    if(s.bar){var tot=s.bar[0]+s.bar[1]+s.bar[2];setTimeout(function(){[].forEach.call(a.querySelectorAll('.abar i'),function(el,i){el.style.width=(s.bar[i]/tot*100)+'%'})},RM?0:120)}
+    await w(2600);if(r!==run)return;
+    var pb=a.querySelector('.approve b');pb.classList.add('press');await w(550);if(r!==run)return;a.querySelector('.approve').classList.add('used');
+    add('msg you',s.reply);await w(600);if(r!==run)return;
+    var b2=await work(s,s.exec,r);if(r!==run)return;
+    await w(200);if(r!==run)return;collapse(b2,s,s.exec);
+    var rb=add('msg bot',who(s));var wt=false;
+    for(var i=0;i<s.res.length;i++){var x=s.res[i];if(x[0]==='wait')wt=true;
+      rb.insertAdjacentHTML('beforeend','<div class="rl '+x[0]+'"><span class="st '+(x[0]==='info'?'':x[0])+'">'+(x[0]==='ok'?'✓':x[0]==='wait'?CLK:'→')+'</span><span>'+x[1]+'</span>'+(x[2]?'<span class="okb">'+x[2]+'</span>':'')+'</div>');
+      await w(650);if(r!==run)return}
+    status(wt?'wait':'',wt?'aguardando você':'pronto');
+    if(RM)return;
+    await w(4200);while(paused&&r===run)await w(200);if(r!==run)return;
+    play(ORDER[(ORDER.indexOf(k)+1)%ORDER.length])}
+  tabs.forEach(function(t){t.addEventListener('click',function(){started=true;play(t.dataset.k)})});
+  // pausa a troca de abas com o mouse em cima ou ao tocar
+  function setP(p){paused=p;demo.classList.toggle('paused',p)}
+  var tt;demo.addEventListener('mouseenter',function(){setP(true)});demo.addEventListener('mouseleave',function(){setP(false)});
+  demo.addEventListener('touchstart',function(){setP(true);clearTimeout(tt);tt=setTimeout(function(){setP(false)},7000)},{passive:true});
+  function start(){if(!started){started=true;play('dono')}}
+  if(RM){vis=true;start();return}
+  requestAnimationFrame(loop);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)start()},{threshold:.25}).observe(demo);
+  else{vis=true;start()}
+})();
 </script>
 <script>
 // Demonstração 3D: textos que entram e saem, e pontos de navegação
