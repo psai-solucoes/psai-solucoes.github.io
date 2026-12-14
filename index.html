@@ -309,6 +309,92 @@ section{position:relative;background:transparent}
 .vs .yes h3{color:#3BE38A}
 .vs .yes li{color:var(--tx2)}
 .vs .yes li:before{background:rgba(59,227,138,.16);color:#3BE38A}
+/* diferença: o dia do dono (ilustrativo) */
+.od{margin-top:44px;padding:26px 26px 22px}
+.od-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.od-h h3{margin:0;font-size:20px}
+.od-ax,.od-row{display:grid;grid-template-columns:170px 1fr;gap:18px}
+.od-ax{margin-top:18px}
+.od-ax .t{display:flex;justify-content:space-between;font-size:12px;color:var(--tx2);padding:0 2px}
+.od-row{align-items:center;margin-top:12px}
+.od-com{margin-top:22px;margin-bottom:30px}
+.od-lb b{display:block;font:700 17px "Inter Tight",Inter,sans-serif;color:#fff;letter-spacing:-.01em}
+.od-lb small{display:block;font-size:12.5px;color:var(--tx2);line-height:1.35;margin-top:2px}
+.od-com .od-lb b{color:#8AE9FF}
+.od-tr{display:flex;gap:4px;height:70px;padding:4px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--ln)}
+.od-tr>*{flex:var(--w) 1 0;min-width:0;border-radius:9px;position:relative}
+.ob{display:flex;align-items:center;justify-content:center;text-align:center;padding:4px 5px;font:600 11.5px/1.2 Inter,sans-serif;color:#2b1204}
+.ob.o1{background:#FF9A5C}.ob.o2{background:#FF6B4A;color:#fff}.ob.o3{background:#FFB27A}
+.ob.dv{background:linear-gradient(180deg,#8AE9FF,#5FD3FF);box-shadow:0 0 14px rgba(138,233,255,.6)}
+.ob.dv span{position:absolute;top:calc(100% + 10px);right:-6px;white-space:nowrap;font:600 12px Inter,sans-serif;color:#8AE9FF}
+.od-hoje{margin-bottom:22px}
+.od-chips{display:none}
+.ow{display:grid;grid-template-columns:repeat(2,1fr);place-items:center;align-content:center;gap:6px;padding:6px;background:rgba(59,227,138,.08);border:1px solid rgba(59,227,138,.45)}
+.ck{width:18px;height:18px;border-radius:50%;background:#3BE38A;color:#05210f;display:grid;place-items:center;font:800 11px Inter,sans-serif;font-style:normal;box-shadow:0 0 10px rgba(59,227,138,.55)}
+.ow>span{position:absolute;top:calc(100% + 10px);left:0;white-space:nowrap;font:600 12px Inter,sans-serif;color:#3BE38A}
+.ow.r>span{left:auto;right:0}
+.big{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 10px;font:800 18px "Inter Tight",Inter,sans-serif;color:#03202b;letter-spacing:-.01em;background:linear-gradient(90deg,#5FD3FF,#8AE9FF 60%,#B7F3FF);box-shadow:0 0 30px -4px rgba(138,233,255,.65)}
+.od-leg{margin-top:6px;gap:10px 18px;font-size:12.5px}
+.od-leg span{display:inline-flex;align-items:center;gap:7px}
+.od-leg i{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:5px;font:800 10px Inter,sans-serif;font-style:normal}
+.od-leg .ok1{background:#FF9A5C}.od-leg .ok2{background:#3BE38A;color:#05210f;border-radius:50%}.od-leg .ok3{background:#8AE9FF;box-shadow:0 0 8px rgba(138,233,255,.7)}
+.od.anim .ob:not(.dv){transition:opacity .45s ease,transform .45s ease,filter .45s ease;transition-delay:calc(var(--i,0) * 150ms + 150ms)}
+.od.anim.go .ob:not(.dv){opacity:.72;transform:scale(.94);filter:saturate(.8)}
+.od.anim .ck{transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1.15);transition-delay:calc(var(--i,0) * 150ms + 300ms)}
+.od.anim:not(.go) .ck{opacity:0;transform:translateY(-84px) scale(.4)}
+.od.anim .big{transition:clip-path 1s cubic-bezier(.2,.7,.2,1) 1.4s,opacity .4s ease 1.4s}
+.od.anim:not(.go) .big{clip-path:inset(0 100% 0 0);opacity:.3}
+.od.anim .ow>span{transition:opacity .4s ease 1.3s}
+.od.anim:not(.go) .ow>span{opacity:0}
+@media (max-width:700px){
+  .od{padding:20px 16px 18px}
+  .od-ax,.od-row{grid-template-columns:1fr;gap:8px}
+  .od-ax>span:first-child{display:none}
+  .od-tr{height:58px;gap:3px;padding:3px}
+  .ob span{display:none}
+  .ob.dv span{display:block;font-size:11.5px;right:-3px}
+  .od-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:34px}
+  .od-chips span{font:600 11.5px Inter,sans-serif;color:#FFB27A;background:rgba(255,154,92,.12);border:1px solid rgba(255,154,92,.35);border-radius:999px;padding:4px 9px}
+  .od-hoje{margin-bottom:6px}
+  .ow{gap:3px;padding:3px}.ck{width:12px;height:12px;font-size:8px}
+  .ow>span{font-size:11.5px}
+  .big{font-size:14px;padding:0 6px}
+}
+@media (prefers-reduced-motion:reduce){.od.anim .ob,.od.anim .ck,.od.anim .big,.od.anim .ow>span{transition:none}}
+
+/* agentes: acontece → o agente → você (ilustrativo) */
+.ag3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+@media (max-width:980px){.ag3{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.ag3{grid-template-columns:1fr}}
+.agc{display:flex;flex-direction:column}
+.agc .hd{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.agc .hd .ic{margin:0;flex:none}
+.agc h3{margin:0;font-size:19px;line-height:1.2}
+.fl{list-style:none;margin:0 0 16px;padding:0}
+.fl li{display:grid;grid-template-columns:28px 1fr;gap:12px;position:relative;padding-bottom:14px}
+.fl li:last-child{padding-bottom:0}
+.fl li:not(:last-child):after{content:"";position:absolute;left:13px;top:30px;bottom:2px;width:2px;border-radius:2px;background:linear-gradient(rgba(255,255,255,.14),rgba(138,233,255,.45))}
+.fl .dt{width:28px;height:28px;border-radius:50%;display:grid;place-items:center}
+.fl .s1 .dt{background:rgba(255,154,92,.14);border:1px solid rgba(255,154,92,.55)}
+.fl .s1 .dt i{width:8px;height:8px;border-radius:50%;background:#FF9A5C;box-shadow:0 0 8px rgba(255,154,92,.8)}
+.fl .s2 .dt .pa{width:26px;height:26px;margin:0}
+.fl .s3 .dt{background:rgba(255,255,255,.07);border:1px solid var(--ln)}
+.fl .s3 .dt .pp{width:13px;height:15px;color:#fff}
+.fl small{display:block;font:700 10.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--tx2);margin-top:1px}
+.fl .s1 small{color:#FF9A5C}.fl .s2 small{color:#8AE9FF}.fl .s3 small{color:#fff}
+.card .fl p{margin:3px 0 0;font-size:15px;line-height:1.4;color:var(--tx2)}
+.card .fl .s1 p{color:#fff;font-weight:600}
+.card .fl .s3 p{color:#fff}
+.nt{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(59,227,138,.07);border:1px solid rgba(59,227,138,.38);font:600 13px/1.35 Inter,sans-serif;color:#D7FBE7;transition:box-shadow .3s ease}
+.nt .ok{flex:none;width:20px;height:20px;border-radius:50%;background:#3BE38A;color:#05210f;display:grid;place-items:center;font:800 11px Inter,sans-serif}
+.agc:hover .nt{box-shadow:0 0 24px -6px rgba(59,227,138,.7)}
+.agc.anim .nt{transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1.1),box-shadow .3s ease;transition-delay:calc(var(--i,0) * 140ms + 450ms),calc(var(--i,0) * 140ms + 450ms),0s}
+.agc.anim:not(.go) .nt{opacity:0;transform:translateY(14px) scale(.96)}
+.agc.anim.go .nt .ok{animation:ntping 1.6s ease-out calc(var(--i,0) * 140ms + 900ms) 1}
+.agc.anim.go:hover .nt .ok{animation:ntping 1.2s ease-out 0s 1}
+@keyframes ntping{0%{box-shadow:0 0 0 0 rgba(59,227,138,.7)}100%{box-shadow:0 0 0 12px rgba(59,227,138,0)}}
+.ag-note{margin-top:16px;font-size:13px}
+@media (prefers-reduced-motion:reduce){.agc.anim .nt{transition:none}.agc .nt .ok{animation:none!important}}
 /* resultados */
 .dark{background:radial-gradient(closest-side at 22% 40%,rgba(91,108,255,.24),transparent),radial-gradient(closest-side at 82% 70%,rgba(155,107,255,.16),transparent)}
 .dark .kicker{color:#8AE9FF}.dark .lead{color:var(--tx2)}
@@ -492,16 +578,53 @@ html:not(.has3d) #tour .stage{background:radial-gradient(900px 600px at 30% 30%,
 <section id="funcoes" style="padding-top:0">
   <div class="wrap">
     <div class="kicker">Agentes Autônomos PSAI</div>
-    <h2 class="h2">A IA entra em cada etapa da operação e <em class="gi">vira parte da equipe.</em></h2>
-    <p class="lead">Você não monta nada: a PSAI mapeia, implanta e acompanha. Cada agente assume as tarefas repetidas de uma etapa, sempre com uma pessoa no controle.</p>
-    <div class="grid g3">
-      <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#gIc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div><h3>Comercial e pré-vendas</h3><p>Responde leads na hora, qualifica, faz follow-up e deixa a reunião marcada para o vendedor.</p></div>
-      <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#gIc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></div><h3>Financeiro e cobrança</h3><p>Acompanha vencimentos, prepara lembretes, concilia pagamentos e avisa o que está atrasado.</p></div>
-      <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#gIc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/><path d="M8 14.5l2.5 2.5 5-5"/></svg></div><h3>Agenda</h3><p>Confirma, remarca e organiza horários de clientes e do time, sem trocar mensagem à mão.</p></div>
-      <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#gIc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2 .7 3.5 2.6 3.5 5.7"/></svg></div><h3>Sucesso do cliente</h3><p>Lê os grupos e pedidos dos clientes, aponta o que precisa de resposta e quem está em risco.</p></div>
-      <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#gIc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-7"/></svg></div><h3>Relatórios</h3><p>Junta os números da operação e entrega o resumo do dia ou da semana pronto para decidir.</p></div>
-      <div class="card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#gIc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 11h18"/></svg></div><h3>Backoffice e follow-up interno</h3><p>Cobra tarefas paradas, organiza cadastros e documentos e mantém o time em dia.</p></div>
+    <h2 class="h2">Um agente em cada etapa da operação. <em class="gi">Seu time só aprova.</em></h2>
+    <p class="lead">Você não monta nada: a PSAI mapeia, implanta e acompanha. A IA vira parte da equipe, com uma pessoa sempre no controle.</p>
+    <div class="ag3">
+      <div class="card agc" style="--i:0"><div class="hd"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#gIc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div><h3>Comercial e pré-vendas</h3></div>
+        <ol class="fl">
+          <li class="s1"><span class="dt" aria-hidden="true"><i></i></span><div><small>Acontece</small><p>Lead chega às 22h</p></div></li>
+          <li class="s2"><span class="dt" aria-hidden="true"><svg class="pa" aria-hidden="true"><use href="#pv-a"/></svg></span><div><small>O agente</small><p>responde, qualifica e marca a reunião</p></div></li>
+          <li class="s3"><span class="dt" aria-hidden="true"><svg class="pp" aria-hidden="true"><use href="#pv-p"/></svg></span><div><small>Você</small><p>recebe a reunião na agenda</p></div></li>
+        </ol>
+        <div class="nt" aria-label="Exemplo de aviso do agente: Reunião marcada · já está na sua agenda"><span class="ok" aria-hidden="true">✓</span><span>Reunião marcada · já está na sua agenda</span></div></div>
+      <div class="card agc" style="--i:1"><div class="hd"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#gIc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></div><h3>Financeiro e cobrança</h3></div>
+        <ol class="fl">
+          <li class="s1"><span class="dt" aria-hidden="true"><i></i></span><div><small>Acontece</small><p>Boleto vence amanhã</p></div></li>
+          <li class="s2"><span class="dt" aria-hidden="true"><svg class="pa" aria-hidden="true"><use href="#pv-a"/></svg></span><div><small>O agente</small><p>lembra o cliente, confere o pagamento e avisa quem atrasou</p></div></li>
+          <li class="s3"><span class="dt" aria-hidden="true"><svg class="pp" aria-hidden="true"><use href="#pv-p"/></svg></span><div><small>Você</small><p>só olha a lista do que travou</p></div></li>
+        </ol>
+        <div class="nt" aria-label="Exemplo de aviso do agente: 3 lembretes prontos · aguardando seu OK"><span class="ok" aria-hidden="true">✓</span><span>3 lembretes prontos · aguardando seu OK</span></div></div>
+      <div class="card agc" style="--i:2"><div class="hd"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#gIc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/><path d="M8 14.5l2.5 2.5 5-5"/></svg></div><h3>Agenda</h3></div>
+        <ol class="fl">
+          <li class="s1"><span class="dt" aria-hidden="true"><i></i></span><div><small>Acontece</small><p>Cliente pede para remarcar</p></div></li>
+          <li class="s2"><span class="dt" aria-hidden="true"><svg class="pa" aria-hidden="true"><use href="#pv-a"/></svg></span><div><small>O agente</small><p>acha um horário livre, confirma com o cliente e avisa o time</p></div></li>
+          <li class="s3"><span class="dt" aria-hidden="true"><svg class="pp" aria-hidden="true"><use href="#pv-p"/></svg></span><div><small>Você</small><p>abre a agenda já arrumada</p></div></li>
+        </ol>
+        <div class="nt" aria-label="Exemplo de aviso do agente: Horário remarcado · cliente confirmou"><span class="ok" aria-hidden="true">✓</span><span>Horário remarcado · cliente confirmou</span></div></div>
+      <div class="card agc" style="--i:0"><div class="hd"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#gIc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2 .7 3.5 2.6 3.5 5.7"/></svg></div><h3>Sucesso do cliente</h3></div>
+        <ol class="fl">
+          <li class="s1"><span class="dt" aria-hidden="true"><i></i></span><div><small>Acontece</small><p>Cliente pediu algo no grupo às 19h</p></div></li>
+          <li class="s2"><span class="dt" aria-hidden="true"><svg class="pa" aria-hidden="true"><use href="#pv-a"/></svg></span><div><small>O agente</small><p>vê, anota e cobra quem precisa responder</p></div></li>
+          <li class="s3"><span class="dt" aria-hidden="true"><svg class="pp" aria-hidden="true"><use href="#pv-p"/></svg></span><div><small>Você</small><p>nenhum pedido esquecido</p></div></li>
+        </ol>
+        <div class="nt" aria-label="Exemplo de aviso do agente: Pedido anotado · responsável avisado"><span class="ok" aria-hidden="true">✓</span><span>Pedido anotado · responsável avisado</span></div></div>
+      <div class="card agc" style="--i:1"><div class="hd"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#gIc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-7"/></svg></div><h3>Relatórios</h3></div>
+        <ol class="fl">
+          <li class="s1"><span class="dt" aria-hidden="true"><i></i></span><div><small>Acontece</small><p>Fecha a semana</p></div></li>
+          <li class="s2"><span class="dt" aria-hidden="true"><svg class="pa" aria-hidden="true"><use href="#pv-a"/></svg></span><div><small>O agente</small><p>junta os números de cada área e escreve o resumo</p></div></li>
+          <li class="s3"><span class="dt" aria-hidden="true"><svg class="pp" aria-hidden="true"><use href="#pv-p"/></svg></span><div><small>Você</small><p>abre o resumo pronto para decidir</p></div></li>
+        </ol>
+        <div class="nt" aria-label="Exemplo de aviso do agente: Resumo da semana pronto · pontos de atenção no topo"><span class="ok" aria-hidden="true">✓</span><span>Resumo da semana pronto · pontos de atenção no topo</span></div></div>
+      <div class="card agc" style="--i:2"><div class="hd"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#gIc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 11h18"/></svg></div><h3>Backoffice e follow-up interno</h3></div>
+        <ol class="fl">
+          <li class="s1"><span class="dt" aria-hidden="true"><i></i></span><div><small>Acontece</small><p>Tarefa parada no time</p></div></li>
+          <li class="s2"><span class="dt" aria-hidden="true"><svg class="pa" aria-hidden="true"><use href="#pv-a"/></svg></span><div><small>O agente</small><p>cobra o responsável e organiza cadastros e documentos</p></div></li>
+          <li class="s3"><span class="dt" aria-hidden="true"><svg class="pp" aria-hidden="true"><use href="#pv-p"/></svg></span><div><small>Você</small><p>vê o time em dia sem correr atrás</p></div></li>
+        </ol>
+        <div class="nt" aria-label="Exemplo de aviso do agente: Responsável cobrado · prazo atualizado"><span class="ok" aria-hidden="true">✓</span><span>Responsável cobrado · prazo atualizado</span></div></div>
     </div>
+    <p class="note ag-note">Exemplos ilustrativos de como cada agente trabalha.</p>
   </div>
 </section>
 
@@ -519,30 +642,28 @@ html:not(.has3d) #tour .stage{background:radial-gradient(900px 600px at 30% 30%,
   </div>
 </section>
 
-<section style="padding-top:0">
+<section id="diferenca" style="padding-top:0">
   <div class="wrap">
     <div class="kicker">A diferença</div>
-    <h2 class="h2">O mesmo time, <em class="gi">com muito mais capacidade.</em></h2>
-    <div class="vs">
-      <div class="card no">
-        <h3>Sem agentes</h3>
-        <ul>
-          <li>O dono vira gargalo e aprova tudo por mensagem.</li>
-          <li>Tarefas repetidas tomam o dia de todas as áreas.</li>
-          <li>Lead esperando horas por resposta.</li>
-          <li>Crescer exige contratar várias pessoas.</li>
-        </ul>
+    <h2 class="h2" style="max-width:940px">Você é o funcionário mais caro da sua empresa. <em class="gi">Pare de fazer trabalho de assistente.</em></h2>
+    <div class="card od" role="img" aria-label="Ilustrativo: o dia do dono, das 8h às 18h. Hoje, o dia é picado em tarefas de assistente (aprovar mensagem, cobrar tarefa parada, responder lead, montar relatório, conferir pagamento, remarcar reunião) e sobra só uma fatia fina para decidir e vender. Com agentes PSAI, essas tarefas viram aprovações de 1 clique em duas janelas curtas e o resto do dia fica livre para vender, decidir e crescer.">
+      <div class="od-h"><h3>O dia do dono</h3><span class="selo-il">ilustrativo</span></div>
+      <div class="od-ax" aria-hidden="true"><span></span><div class="t"><span>8h</span><span>10h</span><span>12h</span><span>14h</span><span>16h</span><span>18h</span></div></div>
+      <div class="od-row od-hoje" aria-hidden="true">
+        <div class="od-lb"><b>Hoje</b><small>o dia picado em tarefas de assistente</small></div>
+        <div><div class="od-tr"><div class="ob o1" style="--w:11;--i:0"><span>aprovar mensagem</span></div><div class="ob o2" style="--w:12;--i:1"><span>cobrar tarefa parada</span></div><div class="ob o3" style="--w:10;--i:2"><span>responder lead</span></div><div class="ob o1" style="--w:13;--i:3"><span>montar relatório</span></div><div class="ob o2" style="--w:12;--i:4"><span>conferir pagamento</span></div><div class="ob o3" style="--w:11;--i:5"><span>remarcar reunião</span></div><div class="ob o1" style="--w:10;--i:6"><span>aprovar mensagem</span></div><div class="ob dv" style="--w:4"><span>decidir e vender</span></div><div class="ob o2" style="--w:11;--i:7"><span>cobrar tarefa parada</span></div></div><div class="od-chips"><span>aprovar mensagem</span><span>cobrar tarefa parada</span><span>responder lead</span><span>montar relatório</span><span>conferir pagamento</span><span>remarcar reunião</span></div></div>
       </div>
-      <div class="card yes">
-        <h3>Com a PSAI</h3>
-        <ul>
-          <li>Cada processo tem um agente que faz a rotina.</li>
-          <li>O time só revisa e aprova com um clique.</li>
-          <li>Resposta ao lead em minutos, não em horas.</li>
-          <li>A empresa cresce sem crescer a folha na mesma proporção.</li>
-        </ul>
+      <div class="od-row od-com" aria-hidden="true">
+        <div class="od-lb"><b>Com agentes PSAI</b><small>você só aprova, em duas janelas curtas</small></div>
+        <div class="od-tr">
+          <div class="ow" style="--w:11"><i class="ck" style="--i:0">✓</i><i class="ck" style="--i:1">✓</i><i class="ck" style="--i:2">✓</i><i class="ck" style="--i:3">✓</i><span>aprovado em 1 clique</span></div>
+          <div class="big" style="--w:78">vender, decidir, crescer</div>
+          <div class="ow r" style="--w:11"><i class="ck" style="--i:4">✓</i><i class="ck" style="--i:5">✓</i><i class="ck" style="--i:6">✓</i><i class="ck" style="--i:7">✓</i><span>aprovado em 1 clique</span></div>
+        </div>
       </div>
+      <div class="gleg od-leg" aria-hidden="true"><span><i class="ok1"></i>Trabalho de assistente</span><span><i class="ok2">✓</i>Aprovado em 1 clique</span><span><i class="ok3"></i>Tempo de dono</span></div>
     </div>
+    <p class="promessa">Os agentes fazem a rotina. Você volta a ser o dono. <span class="selo-il">ilustrativo · sem valores</span></p>
   </div>
 </section>
 
@@ -677,6 +798,16 @@ show("dono");
   cards.forEach(function(c,k){c.classList.add('pv-anim'); if(k===0)c.classList.add('pv-old');});
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target);}})},{threshold:.35});
   cards.forEach(function(c){io.observe(c)});
+})();
+</script>
+<script>
+// Diferença e agentes: animação ao rolar (respeita menos movimento)
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var els=[].slice.call(document.querySelectorAll('#diferenca .od, #funcoes .agc'));
+  els.forEach(function(c){c.classList.add('anim');});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target);}})},{threshold:.35});
+  els.forEach(function(c){io.observe(c)});
 })();
 </script>
 <script type="importmap">
