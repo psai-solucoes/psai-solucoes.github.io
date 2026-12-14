@@ -89,7 +89,7 @@ section{padding:100px 0}
 .ladder{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:28px;font-size:15px;color:var(--muted)}
 .ladder b{background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:999px;color:var(--ink);font-weight:500}
 
-/* cresça para cima */
+/* promessa: sua empresa cresce, a folha não */
 .grafs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
 .gcard h3{font:600 22px "Space Grotesk",sans-serif;margin-bottom:6px}
 .gcard.hl{border-color:var(--cyan);box-shadow:0 20px 50px -24px rgba(31,75,153,.45)}
@@ -267,6 +267,40 @@ section{position:relative;background:transparent}
 .gleg .fat{background:#fff}
 .promessa{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;color:#fff}
 .selo-il{background:rgba(255,255,255,.08);color:var(--tx2)}
+/* promessa: bonequinhos e barras (ilustrativo) */
+.pv-rows{display:grid;gap:14px;margin-top:20px}
+.pv-row{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center}
+.pv-cl{font-size:13px;color:var(--tx2);line-height:1.2}.pv-cl b{display:block;font:800 22px "Inter Tight",Inter,sans-serif;color:#fff;letter-spacing:-.02em}
+.pv-ppl{display:flex;flex-wrap:wrap;align-items:flex-end;gap:5px;min-height:22px}
+.pp{width:16px;height:18px;color:rgba(255,255,255,.82);flex:none;vertical-align:-3px}
+.pp.nv{color:#FF9A5C;filter:drop-shadow(0 0 6px rgba(255,154,92,.55))}
+.pa{width:13px;height:13px;flex:none;margin-left:2px;filter:drop-shadow(0 0 6px rgba(138,233,255,.6));vertical-align:-1px}
+.pg{display:inline-flex;align-items:center;margin-right:9px}
+.pv-bar{display:flex;height:12px;margin-top:8px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
+.pv-bar i{display:block;height:100%}
+.pv-bar i.f{background:#FF9A5C}
+.pv-bar i.l{background:#f4f7ff}
+.gcard.hl .pv-bar i.f{background:rgba(255,154,92,.75)}
+.gcard.hl .pv-bar i.l{background:linear-gradient(90deg,#5FD3FF,#8AE9FF);box-shadow:0 0 14px rgba(138,233,255,.75)}
+.pv-leg{margin-top:16px;gap:10px 16px;font-size:12.5px}
+.pv-leg span{display:inline-flex;align-items:center;gap:6px}
+.pv-leg .pp,.pv-leg .pa{margin:0}
+.pk{display:inline-block;width:16px;height:8px;border-radius:4px}
+.pk.f{background:#FF9A5C}.pk.l{background:#f4f7ff}
+.pv-leg .bt{font-weight:600;color:#fff}
+@media (min-width:861px){.pv>p{min-height:72px}}
+.gcard.hl .pk.l{background:#8AE9FF;box-shadow:0 0 8px rgba(138,233,255,.8)}
+.pv-cnt{margin-top:16px;font:800 20px "Inter Tight",Inter,sans-serif;letter-spacing:-.01em}
+.pv-cnt.old{color:#FF9A5C}
+.pv-cnt.new{color:#8AE9FF;text-shadow:0 0 18px rgba(138,233,255,.55)}
+.pv-anim .pp,.pv-anim .pa{transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1.2);transition-delay:calc(var(--i,0) * 70ms)}
+.pv-anim .pv-bar i{transition:width .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0ms) + 250ms)}
+.pv-anim:not(.go) .pv-rows .pp.nv,.pv-anim.pv-old:not(.go) .pv-rows .pp{opacity:0;transform:translateY(8px) scale(.5)}
+.pv-anim:not(.go) .pv-rows .pa{opacity:0;transform:scale(.3)}
+.pv-anim:not(.go) .pv-bar i{width:0!important}
+@media (max-width:520px){.pv-row{grid-template-columns:62px 1fr;gap:10px}.pv-cl b{font-size:19px}.pp{width:14px;height:16px}.pv-ppl{gap:4px}.pg{margin-right:7px}.pv-cnt{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.pv-anim .pp,.pv-anim .pa,.pv-anim .pv-bar i{transition:none}}
+
 /* com x sem */
 .vs .no{background:rgba(255,107,74,.06);border-color:rgba(255,107,74,.38)}
 .vs .no h3{color:#FF8A6C}
@@ -370,7 +404,7 @@ html:not(.has3d) #tour .stage{background:radial-gradient(900px 600px at 30% 30%,
     </div>
     <div class="tsec left" id="t1">
       <div class="tcard reveal">
-        <span class="ttag">Cresça para cima, não para os lados</span>
+        <span class="ttag">Sua empresa cresce. A folha, não.</span>
         <h2>Mais entrega com <span>o mesmo time</span></h2>
         <p>A rotina repetida de cada etapa fica com um agente autônomo inteligente. Seu time ganha tempo para o que precisa de gente, e a operação cresce sem a folha crescer junto.</p>
         <ul><li>Comercial, financeiro, agenda, relatórios e backoffice</li><li>Operação mais rápida, folha enxuta</li><li>Aceleração da operação em 60 dias</li></ul>
@@ -438,17 +472,20 @@ html:not(.has3d) #tour .stage{background:radial-gradient(900px 600px at 30% 30%,
 
 <section id="promessa">
   <div class="wrap">
-    <div class="kicker">A promessa</div>
-    <h2 class="h2">Cresça para cima, <em class="gi">não para os lados.</em></h2>
+    <div class="kicker">O que muda no seu lucro</div>
+    <h2 class="h2">Sua empresa cresce. <em class="gi">A folha, não.</em></h2>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8AE9FF"/><stop offset=".55" stop-color="#5B8CFF"/><stop offset="1" stop-color="#B88CFF"/></linearGradient><symbol id="pv-p" viewBox="0 0 16 18"><circle cx="8" cy="4.6" r="4.1" fill="currentColor"/><path d="M0.6 18c0-4.6 3.3-7.6 7.4-7.6s7.4 3 7.4 7.6z" fill="currentColor"/></symbol><symbol id="pv-a" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7.6" fill="url(#pvg)"/><path d="M8 3.1l1.25 3.65L12.9 8l-3.65 1.25L8 12.9 6.75 9.25 3.1 8l3.65-1.25z" fill="#05060C"/></symbol></defs></svg>
     <div class="grafs">
-      <div class="card gcard"><h3>Para os lados</h3><p>Cada cliente novo pede mais gente. O faturamento sobe, a folha sobe junto e a margem fica parada.</p>
-        <svg class="graf" viewBox="0 0 460 220" role="img" aria-label="Gráfico ilustrativo, sem valores"><line x1="30" y1="206" x2="440" y2="206" stroke="#8a97b0" stroke-opacity=".45"/><line x1="30" y1="20" x2="30" y2="206" stroke="#8a97b0" stroke-opacity=".45"/><path d="M30 178 C150 150 290 95 430 42 L430 64 C290 116 150 170 30 196 Z" fill="#5fd3ff" fill-opacity=".28"/><path d="M30 178 C150 150 290 95 430 42" fill="none" stroke="#ffffff" stroke-width="3"/><path d="M30 196 C150 170 290 116 430 64" fill="none" stroke="#e0a13c" stroke-width="3"/><line x1="380" y1="74" x2="380" y2="134" stroke="#1f4b99" stroke-opacity=".5" stroke-dasharray="3 3"/><text x="380" y="150" text-anchor="middle" class="glab">margem parada</text><text x="440" y="219" text-anchor="end" class="gaxe">tempo</text></svg>
-        <div class="gleg"><span><i class="fat"></i>Faturamento</span><span><i class="fol"></i>Folha e equipe</span><span><i class="mar"></i>Margem</span></div></div>
-      <div class="card gcard hl"><h3>Para cima</h3><p>A mesma equipe dá conta de mais. A empresa cresce sem inchar a folha, e sobra mais no fim do mês.</p>
-        <svg class="graf" viewBox="0 0 460 220" role="img" aria-label="Gráfico ilustrativo, sem valores"><line x1="30" y1="206" x2="440" y2="206" stroke="#8a97b0" stroke-opacity=".45"/><line x1="30" y1="20" x2="30" y2="206" stroke="#8a97b0" stroke-opacity=".45"/><path d="M30 178 C150 150 290 95 430 42 L430 192 C290 193 150 194 30 196 Z" fill="#5fd3ff" fill-opacity=".28"/><path d="M30 178 C150 150 290 95 430 42" fill="none" stroke="#ffffff" stroke-width="3"/><path d="M30 196 C150 194 290 193 430 192" fill="none" stroke="#e0a13c" stroke-width="3"/><text x="330" y="150" text-anchor="middle" class="glab">margem e líquido sobem</text><text x="440" y="219" text-anchor="end" class="gaxe">tempo</text></svg>
-        <div class="gleg"><span><i class="fat"></i>Faturamento</span><span><i class="fol"></i>Equipe (mesmo tamanho)</span><span><i class="mar"></i>Margem</span></div></div>
+      <div class="card gcard pv" role="img" aria-label="Ilustrativo: do jeito de sempre, com 3, 6 e 10 clientes a equipe passa de 3 para 6 e 10 pessoas; a folha ocupa quase todo o faturamento e o lucro fica do mesmo tamanho."><h3>Do jeito de sempre</h3><p>Cada cliente novo pede mais uma contratação: salário, encargos, treinamento. Você fatura mais e sobra o mesmo.</p>
+        <div class="pv-rows" aria-hidden="true"><div class="pv-row"><span class="pv-cl"><b>3</b> clientes</span><div class="pv-c"><div class="pv-ppl"><svg class="pp" style="--i:0" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pp" style="--i:1" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pp" style="--i:2" aria-hidden="true"><use href="#pv-p"/></svg></div><div class="pv-bar"><i class="f" style="width:24%;--d:0ms"></i><i class="l" style="width:6%;--d:0ms"></i></div></div></div><div class="pv-row"><span class="pv-cl"><b>6</b> clientes</span><div class="pv-c"><div class="pv-ppl"><svg class="pp" style="--i:3" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pp" style="--i:4" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pp" style="--i:5" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pp nv" style="--i:6" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pp nv" style="--i:7" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pp nv" style="--i:8" aria-hidden="true"><use href="#pv-p"/></svg></div><div class="pv-bar"><i class="f" style="width:54%;--d:450ms"></i><i class="l" style="width:6%;--d:450ms"></i></div></div></div><div class="pv-row"><span class="pv-cl"><b>10</b> clientes</span><div class="pv-c"><div class="pv-ppl"><svg class="pp" style="--i:9" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pp" style="--i:10" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pp" style="--i:11" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pp" style="--i:12" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pp" style="--i:13" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pp" style="--i:14" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pp nv" style="--i:15" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pp nv" style="--i:16" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pp nv" style="--i:17" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pp nv" style="--i:18" aria-hidden="true"><use href="#pv-p"/></svg></div><div class="pv-bar"><i class="f" style="width:94%;--d:900ms"></i><i class="l" style="width:6%;--d:900ms"></i></div></div></div></div>
+        <div class="gleg pv-leg" aria-hidden="true"><span><svg class="pp" aria-hidden="true"><use href="#pv-p"/></svg>Equipe</span><span><svg class="pp nv" aria-hidden="true"><use href="#pv-p"/></svg>Nova contratação</span><span class="bt">Barra = faturamento:</span><span><i class="pk f"></i>Folha cresce junto</span><span><i class="pk l"></i>Lucro: sobra o mesmo</span></div>
+        <div class="pv-cnt old">+1 contratação a cada cliente novo</div></div>
+      <div class="card gcard hl pv" role="img" aria-label="Ilustrativo: com agentes PSAI, as mesmas 3 pessoas, cada uma com um agente, atendem 3, 6 e 10 clientes; a folha fica do mesmo tamanho e o lucro cresce."><h3>Com agentes PSAI</h3><p>Os agentes assumem a rotina. O mesmo time dá conta de mais clientes, sem abrir vaga. Cada vaga que não abre vira lucro no fim do mês.</p>
+        <div class="pv-rows" aria-hidden="true"><div class="pv-row"><span class="pv-cl"><b>3</b> clientes</span><div class="pv-c"><div class="pv-ppl"><span class="pg"><svg class="pp" style="--i:0" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pa" style="--i:0" aria-hidden="true"><use href="#pv-a"/></svg></span><span class="pg"><svg class="pp" style="--i:0" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pa" style="--i:1" aria-hidden="true"><use href="#pv-a"/></svg></span><span class="pg"><svg class="pp" style="--i:0" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pa" style="--i:2" aria-hidden="true"><use href="#pv-a"/></svg></span></div><div class="pv-bar"><i class="f" style="width:24%;--d:0ms"></i><i class="l" style="width:6%;--d:0ms"></i></div></div></div><div class="pv-row"><span class="pv-cl"><b>6</b> clientes</span><div class="pv-c"><div class="pv-ppl"><span class="pg"><svg class="pp" style="--i:0" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pa" style="--i:0" aria-hidden="true"><use href="#pv-a"/></svg></span><span class="pg"><svg class="pp" style="--i:0" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pa" style="--i:1" aria-hidden="true"><use href="#pv-a"/></svg></span><span class="pg"><svg class="pp" style="--i:0" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pa" style="--i:2" aria-hidden="true"><use href="#pv-a"/></svg></span></div><div class="pv-bar"><i class="f" style="width:24%;--d:450ms"></i><i class="l" style="width:36%;--d:450ms"></i></div></div></div><div class="pv-row"><span class="pv-cl"><b>10</b> clientes</span><div class="pv-c"><div class="pv-ppl"><span class="pg"><svg class="pp" style="--i:0" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pa" style="--i:0" aria-hidden="true"><use href="#pv-a"/></svg></span><span class="pg"><svg class="pp" style="--i:0" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pa" style="--i:1" aria-hidden="true"><use href="#pv-a"/></svg></span><span class="pg"><svg class="pp" style="--i:0" aria-hidden="true"><use href="#pv-p"/></svg><svg class="pa" style="--i:2" aria-hidden="true"><use href="#pv-a"/></svg></span></div><div class="pv-bar"><i class="f" style="width:24%;--d:900ms"></i><i class="l" style="width:76%;--d:900ms"></i></div></div></div></div>
+        <div class="gleg pv-leg" aria-hidden="true"><span><svg class="pp" aria-hidden="true"><use href="#pv-p"/></svg>Equipe</span><span><svg class="pa" aria-hidden="true"><use href="#pv-a"/></svg>Agente PSAI</span><span class="bt">Barra = faturamento:</span><span><i class="pk f"></i>Folha do mesmo tamanho</span><span><i class="pk l"></i>Lucro sobe</span></div>
+        <div class="pv-cnt new">0 vagas novas</div></div>
     </div>
-    <p class="promessa">“Operação mais rápida, folha enxuta, mais lucro no fim do mês.” <span class="selo-il">ilustrativo · sem valores</span></p>
+    <p class="promessa">Mais clientes. Mesma equipe. Mais lucro. <span class="selo-il">ilustrativo · sem valores</span></p>
   </div>
 </section>
 
@@ -630,6 +667,16 @@ show("dono");
     [].forEach.call(dots.children,function(b,j){b.classList.toggle('on',j===i)});
     cards.forEach(function(c,j){ if(!c)return; if(j===i)c.classList.add('in'); else {c.classList.remove('in'); c.dataset.pos=j<i?'above':'below';} });}
   addEventListener('scroll',mark,{passive:true}); addEventListener('resize',function(){last=-99;mark()}); mark();
+})();
+</script>
+<script>
+// Promessa: bonequinhos entram e a fatia de lucro cresce ao rolar (respeita menos movimento)
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var cards=[].slice.call(document.querySelectorAll('#promessa .pv'));
+  cards.forEach(function(c,k){c.classList.add('pv-anim'); if(k===0)c.classList.add('pv-old');});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target);}})},{threshold:.35});
+  cards.forEach(function(c){io.observe(c)});
 })();
 </script>
 <script type="importmap">
