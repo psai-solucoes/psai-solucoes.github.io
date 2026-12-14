@@ -653,6 +653,65 @@ em.gi.kw{margin-right:-.08em;background-image:linear-gradient(92deg,#8AE9FF 0%,#
   .rs-apoio span{font-size:12.5px;padding:7px 12px}
 }
 @media (prefers-reduced-motion:reduce){.cs:hover{box-shadow:none}}
+/* 10 etapas: pessoa vira agente */
+.rs-et{margin-top:72px}
+.et-top{text-align:center;max-width:860px;margin:0 auto 26px}
+.rs-h3.et-h{margin:0 0 18px;font-size:clamp(24px,2.8vw,34px);line-height:1.15}
+.et-meter{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:10px 14px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--ln)}
+.et-cn{font:800 22px/1 "Inter Tight",Inter,sans-serif;color:#fff;letter-spacing:-.02em}
+.et-cn b{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:28px}
+.et-bar{width:150px;height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.et-bar i{display:block;height:100%;width:calc(var(--k,10)*10%);border-radius:6px;background:linear-gradient(90deg,#5FD3FF,#8AE9FF);box-shadow:0 0 10px rgba(138,233,255,.5);transition:width .5s ease}
+.et-lb{font-size:13px;color:var(--tx2)}
+.et-leg{margin-top:14px;font-size:13px;line-height:2;color:var(--tx2)}
+.et-leg .sg{margin:0 4px 0 12px}.et-leg .sg:first-child{margin-left:0}
+.sg{display:inline-block;font:600 11.5px/1.3 Inter,sans-serif;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.sg.s1{color:#8AE9FF;background:rgba(138,233,255,.1);border:1px solid rgba(138,233,255,.4)}
+.sg.s2{color:#D2BBFF;background:rgba(184,140,255,.12);border:1px solid rgba(184,140,255,.45)}
+.sg-q{margin-left:8px;font-size:12.5px;color:var(--tx2)}
+.et-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.et{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--ln);transition:border-color .3s,background .3s}
+.et:hover{border-color:rgba(138,233,255,.35);background:rgba(138,233,255,.045)}
+.et-sw{flex:none;display:grid;grid-template-columns:34px 14px 34px;align-items:center;row-gap:8px;padding-top:2px}
+.et-n{grid-column:1/-1;font:700 11px Inter,sans-serif;letter-spacing:.14em;color:rgba(255,255,255,.45);text-align:center}
+.et-p,.et-a{width:34px;height:34px;padding:6px;border-radius:50%;box-sizing:border-box}
+.et-p{color:#FF9A5C;background:rgba(255,154,92,.1);border:1px solid rgba(255,154,92,.35);opacity:.5}
+.et-p .et-x{stroke:#FF6B4A;stroke-width:2.2}
+.et-ar{text-align:center;font-size:12px;color:rgba(255,255,255,.5)}
+.et-a{color:#8AE9FF;background:rgba(138,233,255,.12);border:1px solid rgba(138,233,255,.5);box-shadow:0 0 14px rgba(138,233,255,.35)}
+.et-tx{min-width:0;flex:1}
+.et-tx h4{margin:0 0 7px;font:700 16.5px/1.25 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;color:#fff}
+.et-g{margin-bottom:9px}
+.et-an,.et-ag{margin:0 0 4px;font-size:14px;line-height:1.45;color:var(--tx2)}
+.et-ag{color:rgba(255,255,255,.92)}
+.et-an b,.et-ag b{display:inline-block;min-width:52px;font:700 10px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.et-an b{color:#FF9A5C}.et-ag b{color:#8AE9FF}
+.et-pv{margin:9px 0 0;padding-top:8px;border-top:1px dashed var(--ln);font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.62)}
+.et-pv b{color:#3BE38A;font-weight:600}
+.et.anim{opacity:0;transform:translateY(14px)}
+.et.anim.go{opacity:1;transform:none;transition:opacity .6s ease calc(var(--i)*.1s),transform .6s ease calc(var(--i)*.1s)}
+.et.anim .et-p{opacity:1}
+.et.anim .et-x{stroke-dasharray:23;stroke-dashoffset:23}
+.et.anim .et-ar{opacity:0}
+.et.anim .et-a{opacity:0;transform:scale(.4)}
+.et.anim.go .et-x{stroke-dashoffset:0;transition:stroke-dashoffset .45s ease calc(var(--i)*.1s + .55s)}
+.et.anim.go .et-p{opacity:.5;transition:opacity .4s ease calc(var(--i)*.1s + 1s)}
+.et.anim.go .et-ar{opacity:1;transition:opacity .3s ease calc(var(--i)*.1s + 1s)}
+.et.anim.go .et-a{opacity:1;transform:none;transition:opacity .4s ease calc(var(--i)*.1s + 1.15s),transform .5s cubic-bezier(.3,1.6,.5,1) calc(var(--i)*.1s + 1.15s)}
+@media (max-width:860px){.et-list{grid-template-columns:1fr}}
+@media (max-width:560px){
+  .rs-et{margin-top:56px}
+  .et{flex-direction:column;gap:10px;padding:14px 15px}
+  .et-sw{grid-template-columns:auto 28px 12px 28px;column-gap:0;padding-top:0}
+  .et-n{grid-column:auto;text-align:left;margin-right:10px}
+  .et-p,.et-a{width:28px;height:28px;padding:5px}
+  .et-tx h4{font-size:15.5px}
+  .et-an,.et-ag{font-size:13.5px}
+  .et-an b,.et-ag b{display:block;min-width:0;margin-bottom:1px}
+  .et-bar{width:110px}
+  .et-leg{line-height:1.9}
+}
+@media (prefers-reduced-motion:reduce){.et,.et-bar i{transition:none}}
 </style>
 </head>
 <body>
@@ -937,7 +996,27 @@ em.gi.kw{margin-right:-.08em;background-image:linear-gradient(92deg,#8AE9FF 0%,#
       </div>
     </div>
 
-    <h3 class="rs-h3">Como foi, área por área</h3>
+    <div class="rs-et">
+      <div class="et-top">
+        <h3 class="rs-h3 et-h">10 etapas da operação que eram de pessoas. <em class="gi">Hoje são de agentes autônomos.</em></h3>
+        <div class="et-meter" aria-hidden="true"><span class="et-cn"><b class="et-k">10</b> de 10</span><span class="et-bar"><i></i></span><span class="et-lb">etapas passadas para agentes</span></div>
+        <div class="et-leg"><span class="sg s1">Sozinho</span> o agente faz e a pessoa só confere <span class="sg s2">Agente faz, pessoa aprova</span> o agente prepara e executa depois do OK</div>
+      </div>
+      <ol class="et-list">
+        <li class="et" style="--i:0"><div class="et-sw"><span class="et-n">01</span><svg class="et-p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.9-3.7 3.6-5.6 7-5.6s6.1 1.9 7 5.6"/><path class="et-x" d="M4 4l16 16"/></svg><span class="et-ar">→</span><svg class="et-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="13" rx="4"/><path d="M12 2.5V6"/><circle cx="9.2" cy="12.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="12.3" r="1.1" fill="currentColor" stroke="none"/><path d="M9.5 15.6h5"/></svg></div><div class="et-tx"><h4>Primeira resposta ao lead</h4><div class="et-g"><span class="sg s1">Sozinho</span><span class="sg-q">em 42% das conversas</span></div><p class="et-an"><b>Antes</b>O time respondia quando via: metade esperava mais de 26 min</p><p class="et-ag"><b>Agora</b>Responde a qualquer hora, qualifica e passa para a pessoa marcar</p><p class="et-pv"><b>Medido:</b> Mediana de 1,4 min</p></div></li>
+        <li class="et" style="--i:1"><div class="et-sw"><span class="et-n">02</span><svg class="et-p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.9-3.7 3.6-5.6 7-5.6s6.1 1.9 7 5.6"/><path class="et-x" d="M4 4l16 16"/></svg><span class="et-ar">→</span><svg class="et-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="13" rx="4"/><path d="M12 2.5V6"/><circle cx="9.2" cy="12.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="12.3" r="1.1" fill="currentColor" stroke="none"/><path d="M9.5 15.6h5"/></svg></div><div class="et-tx"><h4>Leitura dos grupos de clientes</h4><div class="et-g"><span class="sg s1">Sozinho</span><span class="sg-q">na triagem</span></div><p class="et-an"><b>Antes</b>O gerente lia grupo por grupo e guardava de cabeça</p><p class="et-ag"><b>Agora</b>Lê 118 grupos, transcreve áudio e abre a tarefa com resumo</p><p class="et-pv"><b>Medido:</b> 6.335 pedidos detectados</p></div></li>
+        <li class="et" style="--i:0"><div class="et-sw"><span class="et-n">03</span><svg class="et-p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.9-3.7 3.6-5.6 7-5.6s6.1 1.9 7 5.6"/><path class="et-x" d="M4 4l16 16"/></svg><span class="et-ar">→</span><svg class="et-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="13" rx="4"/><path d="M12 2.5V6"/><circle cx="9.2" cy="12.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="12.3" r="1.1" fill="currentColor" stroke="none"/><path d="M9.5 15.6h5"/></svg></div><div class="et-tx"><h4>Cobrança de resposta ao cliente</h4><div class="et-g"><span class="sg s1">Sozinho</span></div><p class="et-an"><b>Antes</b>Ninguém via o pedido esquecido</p><p class="et-ag"><b>Agora</b>Cobra quem não respondeu e escala em 24 h</p><p class="et-pv"><b>Medido:</b> Resolvidos em 24 h: 15% → 33%</p></div></li>
+        <li class="et" style="--i:1"><div class="et-sw"><span class="et-n">04</span><svg class="et-p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.9-3.7 3.6-5.6 7-5.6s6.1 1.9 7 5.6"/><path class="et-x" d="M4 4l16 16"/></svg><span class="et-ar">→</span><svg class="et-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="13" rx="4"/><path d="M12 2.5V6"/><circle cx="9.2" cy="12.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="12.3" r="1.1" fill="currentColor" stroke="none"/><path d="M9.5 15.6h5"/></svg></div><div class="et-tx"><h4>Ata de reunião</h4><div class="et-g"><span class="sg s1">Sozinho</span></div><p class="et-an"><b>Antes</b>15 a 20 min por ata, ou nada</p><p class="et-ag"><b>Agora</b>Escreve a ata e lança as ações no cartão</p><p class="et-pv"><b>Medido:</b> 52 a 54 atas em 9 dias úteis</p></div></li>
+        <li class="et" style="--i:0"><div class="et-sw"><span class="et-n">05</span><svg class="et-p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.9-3.7 3.6-5.6 7-5.6s6.1 1.9 7 5.6"/><path class="et-x" d="M4 4l16 16"/></svg><span class="et-ar">→</span><svg class="et-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="13" rx="4"/><path d="M12 2.5V6"/><circle cx="9.2" cy="12.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="12.3" r="1.1" fill="currentColor" stroke="none"/><path d="M9.5 15.6h5"/></svg></div><div class="et-tx"><h4>Encaminhar pedidos internos</h4><div class="et-g"><span class="sg s1">Sozinho</span></div><p class="et-an"><b>Antes</b>Alguém lia e repassava</p><p class="et-ag"><b>Agora</b>Recebe o pedido e passa ao agente certo</p><p class="et-pv"><b>Medido:</b> 402 de 459 pedidos encaminhados</p></div></li>
+        <li class="et" style="--i:1"><div class="et-sw"><span class="et-n">06</span><svg class="et-p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.9-3.7 3.6-5.6 7-5.6s6.1 1.9 7 5.6"/><path class="et-x" d="M4 4l16 16"/></svg><span class="et-ar">→</span><svg class="et-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="13" rx="4"/><path d="M12 2.5V6"/><circle cx="9.2" cy="12.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="12.3" r="1.1" fill="currentColor" stroke="none"/><path d="M9.5 15.6h5"/></svg></div><div class="et-tx"><h4>Diário da operação</h4><div class="et-g"><span class="sg s1">Sozinho</span></div><p class="et-an"><b>Antes</b>Não existia: ninguém tinha tempo</p><p class="et-ag"><b>Agora</b>Escreve o resumo do dia no canal do time</p><p class="et-pv"><b>Medido:</b> 17 diários publicados</p></div></li>
+        <li class="et" style="--i:0"><div class="et-sw"><span class="et-n">07</span><svg class="et-p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.9-3.7 3.6-5.6 7-5.6s6.1 1.9 7 5.6"/><path class="et-x" d="M4 4l16 16"/></svg><span class="et-ar">→</span><svg class="et-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="13" rx="4"/><path d="M12 2.5V6"/><circle cx="9.2" cy="12.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="12.3" r="1.1" fill="currentColor" stroke="none"/><path d="M9.5 15.6h5"/></svg></div><div class="et-tx"><h4>Resumo diário de cada cliente</h4><div class="et-g"><span class="sg s1">Sozinho</span><span class="sg-q">o gerente valida</span></div><p class="et-an"><b>Antes</b>O gerente abria redes, anúncios e formulários de cada um</p><p class="et-ag"><b>Agora</b>Entrega tudo pronto às 6h30</p><p class="et-pv"><b>Medido:</b> ~4 h por semana por gerente <span class="selo-e">estimativa</span></p></div></li>
+        <li class="et" style="--i:1"><div class="et-sw"><span class="et-n">08</span><svg class="et-p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.9-3.7 3.6-5.6 7-5.6s6.1 1.9 7 5.6"/><path class="et-x" d="M4 4l16 16"/></svg><span class="et-ar">→</span><svg class="et-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="13" rx="4"/><path d="M12 2.5V6"/><circle cx="9.2" cy="12.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="12.3" r="1.1" fill="currentColor" stroke="none"/><path d="M9.5 15.6h5"/></svg></div><div class="et-tx"><h4>Abertura de cliente novo</h4><div class="et-g"><span class="sg s2">Agente faz, pessoa aprova</span></div><p class="et-an"><b>Antes</b>Tudo à mão: grupo, pasta, mensagens, cartões</p><p class="et-ag"><b>Agora</b>Abre o cliente quando o contrato fecha e confere o checklist</p><p class="et-pv"><b>Medido:</b> ~180 campos em 47 cartões</p></div></li>
+        <li class="et" style="--i:0"><div class="et-sw"><span class="et-n">09</span><svg class="et-p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.9-3.7 3.6-5.6 7-5.6s6.1 1.9 7 5.6"/><path class="et-x" d="M4 4l16 16"/></svg><span class="et-ar">→</span><svg class="et-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="13" rx="4"/><path d="M12 2.5V6"/><circle cx="9.2" cy="12.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="12.3" r="1.1" fill="currentColor" stroke="none"/><path d="M9.5 15.6h5"/></svg></div><div class="et-tx"><h4>Alertas de pagamento e conferência</h4><div class="et-g"><span class="sg s1">Sozinho</span><span class="sg-q">em 3 tipos de aviso</span></div><p class="et-an"><b>Antes</b>Postados à mão, sem conferir cliente a cliente</p><p class="et-ag"><b>Agora</b>Confere cada cliente e avisa o responsável</p><p class="et-pv"><b>Medido:</b> 110 problemas numa semana; 1 correção em 88 avisos</p></div></li>
+        <li class="et" style="--i:1"><div class="et-sw"><span class="et-n">10</span><svg class="et-p" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.9-3.7 3.6-5.6 7-5.6s6.1 1.9 7 5.6"/><path class="et-x" d="M4 4l16 16"/></svg><span class="et-ar">→</span><svg class="et-a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="13" rx="4"/><path d="M12 2.5V6"/><circle cx="9.2" cy="12.3" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.8" cy="12.3" r="1.1" fill="currentColor" stroke="none"/><path d="M9.5 15.6h5"/></svg></div><div class="et-tx"><h4>Saída de cliente</h4><div class="et-g"><span class="sg s2">Agente faz, pessoa aprova</span></div><p class="et-an"><b>Antes</b>Montada à mão; cancelar o número levava 14 a 30 dias</p><p class="et-ag"><b>Agora</b>Prepara renovação, aviso prévio ou saída</p><p class="et-pv"><b>Medido:</b> Número cancelado em 2 dias</p></div></li>
+      </ol>
+    </div>
+
+    <h3 class="rs-h3">Três áreas em detalhe</h3>
     <div class="rs-leg"><span class="an">Antes</span><span class="ag">Agora: o agente faz sozinho</span><span class="gh">O que ganhou</span></div>
 
     <div class="rs-cases">
@@ -966,22 +1045,6 @@ em.gi.kw{margin-right:-.08em;background-image:linear-gradient(92deg,#8AE9FF 0%,#
           <div class="cb ag"><small>Agora</small><p>A reunião é transcrita e o agente registra a ata e as próximas ações no cartão do cliente. O gerente confere.</p></div>
           <div class="cb gh"><small>Ganho</small><p><b>52 a 54 atas</b> em 9 dias úteis. 4,5 a 10 h por semana de volta <span class="selo-e">estimativa</span></p>
             <div class="clt"><b>R$ 1,4 mil a 3,1 mil/mês</b> em CLT <span class="selo-e">estimativa</span></div></div>
-        </div>
-      </article>
-      <article class="cs">
-        <header class="cs-h"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="url(#gIc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></span><h4>Resumo de cada cliente às 6h30</h4></header>
-        <div class="cs-b">
-          <div class="cb an"><small>Antes</small><p>O gerente abria redes sociais, anúncios e formulários de cada cliente para saber como ele estava.</p></div>
-          <div class="cb ag"><small>Agora</small><p>O agente junta tudo e entrega o resumo de cada cliente pronto às 6h30. O gerente só valida.</p></div>
-          <div class="cb gh"><small>Ganho</small><p><b>~4 h por semana</b> de volta para cada gerente <span class="selo-e">estimativa</span></p></div>
-        </div>
-      </article>
-      <article class="cs">
-        <header class="cs-h"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="url(#gIc)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20.5c.8-3.6 3.6-5.5 7-5.5 1.6 0 3 .4 4.2 1.2"/><path d="M18 14v6M15 17h6"/></svg></span><h4>Entrada de cliente novo</h4></header>
-        <div class="cs-b">
-          <div class="cb an"><small>Antes</small><p>Cada abertura era toda manual: grupo, pasta, mensagens, documento e cartões. O gerente dizia gastar 3 h por dia nisso.</p></div>
-          <div class="cb ag"><small>Agora</small><p>Quando o contrato fecha, o agente abre o cliente, monta o formulário e a campanha pausada e confere o checklist com prova.</p></div>
-          <div class="cb gh"><small>Ganho</small><p><b>~180 campos</b> preenchidos em 47 cartões. O gerente de implementação passa de 32 para 38 a 44 clientes <span class="selo-e">estimativa</span></p></div>
         </div>
       </article>
     </div>
@@ -1215,18 +1278,24 @@ document.getElementById("ano").textContent = new Date().getFullYear();
 })();
 </script>
 <script>
-// Resultados reais: números contando e casos entrando ao rolar (respeita menos movimento)
+// Resultados reais: números contando, etapas virando agente e casos entrando ao rolar (respeita menos movimento)
 (function(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  var els=[].slice.call(document.querySelectorAll('#resultados .rk, #resultados .cs'));
+  var root=document.getElementById('resultados'); if(!root) return;
+  var els=[].slice.call(root.querySelectorAll('.rk, .et, .cs'));
   els.forEach(function(c){c.classList.add('anim')});
+  var box=root.querySelector('.rs-et'), kEl=root.querySelector('.et-k'), k=0, tot=root.querySelectorAll('.et').length;
+  function setK(n){if(box)box.style.setProperty('--k',n);if(kEl)kEl.textContent=n}
+  setK(0);
   function fmt(v,d){return v.toFixed(d).replace('.',',')}
   function count(el){var to=parseFloat(el.dataset.to),d=+el.dataset.dec||0,t0=null,dur=1400;
     el.textContent=fmt(0,d);
     function step(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(to*e,d);if(p<1)requestAnimationFrame(step)}
     requestAnimationFrame(step)}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var c=e.target;c.classList.add('go');io.unobserve(c);
-    [].forEach.call(c.querySelectorAll('.cnt'),function(n){setTimeout(function(){count(n)},(+getComputedStyle(c).getPropertyValue('--i')||0)*120)})}})},{threshold:.3});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var c=e.target;c.classList.add('go');io.unobserve(c);
+    var i=+getComputedStyle(c).getPropertyValue('--i')||0;
+    if(c.classList.contains('et')){setTimeout(function(){k=Math.min(tot,k+1);setK(k)},i*100+1150)}
+    [].forEach.call(c.querySelectorAll('.cnt'),function(n){setTimeout(function(){count(n)},i*120)})})},{threshold:.3});
   els.forEach(function(c){io.observe(c)});
 })();
 // Diferença e agentes: animação ao rolar (respeita menos movimento)
