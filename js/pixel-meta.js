@@ -5,8 +5,8 @@
   "use strict";
   if (window.PSAI_PIXEL) return;
 
-  var SUPABASE = "https://lqxnyfloljgzoagmytuq.supabase.co";
-  var CHAVE_PUBLICA = "sb_publishable_YsoI0MAcxxvTbKSmn5TZvA_bGzL444Q"; // pública: só lê a view
+  var SUPABASE = "https://repzgpplmafjpgwslcao.supabase.co";
+  var CHAVE_PUBLICA = "sb_publishable_xsiYQgEB4qfwIHfMgTV2RQ__Fn5heqs"; // pública: só lê a view
 
   function pixelId() {
     return fetch(SUPABASE + "/rest/v1/formularios_publicados?select=meta_pixel_id&slug=eq.checagem", {
