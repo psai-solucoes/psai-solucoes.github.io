@@ -1,4 +1,4 @@
-<a href="https://psai-solucoes.github.io/">
+<a href="https://www.psaisolucoes.com.br/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/psai-solucoes/.github/main/profile/logo-escuro.svg">
     <img src="https://raw.githubusercontent.com/psai-solucoes/.github/main/profile/logo-claro.svg" alt="PSAI" height="44">
@@ -7,7 +7,7 @@
 
 # Site da PSAI
 
-Página inicial da PSAI, no ar em **[psai-solucoes.github.io](https://psai-solucoes.github.io/)**.
+Página inicial da PSAI, no ar em **[www.psaisolucoes.com.br](https://www.psaisolucoes.com.br/)**.
 
 A PSAI coloca agentes autônomos dentro da operação de pequenas e médias empresas, como parte da equipe. O agente faz a rotina repetida e o time aprova.
 
